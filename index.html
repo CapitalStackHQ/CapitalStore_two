@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CapitalStack — Premium Digital Finance Tools</title>
+<meta name="description" content="Premium digital finance tools, guides and calculators. Simple pricing, instant delivery, 30-day guarantee."/>
+<style>
+:root{
+  --ink:#0b1220;
+  --ink-soft:#3a465c;
+  --muted:#6b7789;
+  --line:#e6e9f0;
+  --bg:#ffffff;
+  --bg-alt:#f6f8fc;
+  --brand:#1f4ed8;
+  --brand-dark:#173aa8;
+  --gold:#c9a227;
+  --green:#0f9d58;
+  --radius:16px;
+  --shadow-sm:0 2px 8px rgba(11,18,32,.06);
+  --shadow-md:0 10px 30px rgba(11,18,32,.10);
+  --shadow-lg:0 24px 60px rgba(11,18,32,.16);
+  --maxw:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.container{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 26px;border-radius:12px;font-weight:600;font-size:16px;cursor:pointer;
+  border:1px solid transparent;transition:.2s ease;white-space:nowrap;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(31,78,216,.28)}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px)}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+.btn-block{width:100%}
+.btn-lg{padding:17px 32px;font-size:17px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;
+  padding:6px 12px;border-radius:999px;background:#eef2ff;color:var(--brand)}
+.section{padding:88px 0}
+.section-alt{background:var(--bg-alt)}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:700;color:var(--brand)}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:14px}
+.lead{color:var(--muted);font-size:18px;max-width:640px}
+.center{text-align:center}.center .lead{margin-inline:auto}
+
+/* Announcement bar */
+.topbar{background:var(--ink);color:#dbe3f2;font-size:13.5px;text-align:center;padding:9px 16px}
+.topbar b{color:#fff}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);
+  backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.logo-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--brand),#4f7dff);
+  display:grid;place-items:center;color:#fff;font-size:16px;font-weight:800}
+.nav-links{display:flex;gap:30px;font-weight:500;color:var(--ink-soft)}
+.nav-links a:hover{color:var(--brand)}
+.nav-cta{display:flex;align-items:center;gap:14px}
+.menu-toggle{display:none;background:none;border:0;font-size:26px;cursor:pointer;color:var(--ink)}
+
+/* Hero */
+.hero{padding:76px 0 60px;background:
+  radial-gradient(1200px 400px at 80% -10%, #eaf0ff 0%, transparent 60%),var(--bg)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,54px);margin:16px 0 18px}
+.hero p{font-size:19px;color:var(--muted);max-width:520px}
+.hero-actions{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.trust-row{display:flex;gap:22px;margin-top:34px;flex-wrap:wrap;color:var(--ink-soft);font-size:14.5px;font-weight:500}
+.trust-row span{display:flex;align-items:center;gap:8px}
+.check{color:var(--green);font-weight:800}
+
+/* Product mockup card */
+.mock{background:linear-gradient(160deg,#0f1a33,#1f4ed8);border-radius:22px;padding:28px;
+  box-shadow:var(--shadow-lg);color:#fff;position:relative;overflow:hidden}
+.mock:before{content:"";position:absolute;inset:0;background:
+  radial-gradient(400px 200px at 90% 10%,rgba(255,255,255,.18),transparent 60%)}
+.mock .cover{background:#fff;color:var(--ink);border-radius:14px;padding:22px;box-shadow:var(--shadow-md)}
+.mock .cover .tag{font-size:11px;letter-spacing:.14em;font-weight:700;color:var(--brand)}
+.mock .cover h3{font-size:22px;margin:6px 0 12px}
+.bar{height:9px;border-radius:6px;background:#eef1f7;margin:8px 0}
+.bar.w70{width:70%}.bar.w50{width:50%}.bar.w85{width:85%}
+.mock .mini-stats{display:flex;gap:10px;margin-top:18px}
+.mini-stat{flex:1;background:rgba(255,255,255,.12);border-radius:10px;padding:10px 12px;font-size:12.5px}
+.mini-stat b{display:block;font-size:17px}
+.float-badge{position:absolute;right:18px;bottom:18px;background:#fff;color:var(--ink);
+  border-radius:12px;padding:10px 14px;box-shadow:var(--shadow-md);font-weight:700;font-size:14px}
+
+/* Logo / trust strip */
+.strip{border-block:1px solid var(--line);background:#fff}
+.strip-inner{display:flex;flex-wrap:wrap;gap:34px;justify-content:center;align-items:center;
+  padding:22px 0;color:var(--muted);font-weight:600;font-size:14px}
+
+/* Feature cards */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;
+  box-shadow:var(--shadow-sm);transition:.2s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.icon{width:46px;height:46px;border-radius:12px;background:#eef2ff;display:grid;place-items:center;
+  font-size:22px;margin-bottom:14px}
+.card h3{font-size:18px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px}
+
+/* Store product section */
+.product{display:grid;grid-template-columns:.9fr 1.1fr;gap:52px;align-items:start}
+.gallery{position:sticky;top:96px}
+.gal-main{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm)}
+.gal-thumbs{display:flex;gap:12px;margin-top:12px}
+.thumb{width:74px;height:74px;border-radius:10px;border:2px solid var(--line);cursor:pointer;
+  background:var(--bg-alt);display:grid;place-items:center;font-size:11px;color:var(--muted);text-align:center;padding:4px}
+.thumb.active{border-color:var(--brand)}
+.price-row{display:flex;align-items:baseline;gap:12px;margin:14px 0 6px}
+.price{font-size:38px;font-weight:800;letter-spacing:-.02em}
+.strike{color:var(--muted);text-decoration:line-through;font-size:20px}
+.save{background:#e8f7ee;color:var(--green);font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px}
+.rating{display:flex;align-items:center;gap:8px;color:var(--ink-soft);font-size:14.5px;margin-bottom:18px}
+.stars{color:var(--gold);letter-spacing:2px}
+.bullets{list-style:none;margin:18px 0 24px;display:grid;gap:11px}
+.bullets li{display:flex;gap:11px;color:var(--ink-soft)}
+.buy-box{border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:#fff;box-shadow:var(--shadow-sm)}
+.secure-note{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted);
+  font-size:13px;margin-top:12px}
+.pay-icons{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.pay{border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;color:var(--ink-soft);background:#fff}
+
+/* Tabs */
+.tabs{margin-top:38px;border-top:1px solid var(--line);padding-top:26px}
+.tab-btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab-btn{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:600;font-size:14px}
+.tab-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tab-panel{display:none;color:var(--ink-soft)}
+.tab-panel.active{display:block}
+
+/* Free ebook */
+.ebook{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;
+  background:linear-gradient(135deg,#0f1a33,#173aa8);border-radius:24px;padding:48px;color:#fff;box-shadow:var(--shadow-lg)}
+.ebook h2{color:#fff}
+.ebook p{color:#c8d4f0}
+.ebook-form{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.input{flex:1;min-width:220px;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.25);
+  background:rgba(255,255,255,.08);color:#fff;font-size:15px}
+.input::placeholder{color:#aebbd8}
+.ebook-cover{background:#fff;color:var(--ink);border-radius:16px;padding:26px;box-shadow:var(--shadow-lg);transform:rotate(-2deg)}
+.ebook-cover .tag{font-size:11px;letter-spacing:.14em;font-weight:700;color:var(--gold)}
+
+/* Calculator */
+.calc-wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.calc-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:var(--shadow-md)}
+.field{margin-bottom:20px}
+.field label{display:flex;justify-content:space-between;font-weight:600;font-size:14px;margin-bottom:8px}
+.field input[type=range]{width:100%;accent-color:var(--brand)}
+.field .val{color:var(--brand);font-weight:700}
+.result{background:var(--bg-alt);border-radius:14px;padding:20px;margin-top:8px}
+.result .big{font-size:34px;font-weight:800;color:var(--brand);letter-spacing:-.02em}
+.breakdown{display:flex;justify-content:space-between;font-size:14px;color:var(--ink-soft);margin-top:8px}
+canvas{width:100%;height:220px}
+
+/* Testimonials */
+.t-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm)}
+.t-card p{color:var(--ink-soft);font-size:15.5px}
+.t-who{display:flex;align-items:center;gap:12px;margin-top:16px}
+.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--brand),#4f7dff);
+  color:#fff;display:grid;place-items:center;font-weight:700}
+.t-who small{color:var(--muted);display:block}
+
+/* Guarantee band */
+.guarantee{display:flex;gap:20px;align-items:center;justify-content:center;flex-wrap:wrap;
+  background:#fff;border:1px dashed var(--brand);border-radius:var(--radius);padding:26px;color:var(--ink-soft)}
+.guarantee .shield{font-size:40px}
+
+/* FAQ */
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;text-align:left;background:none;border:0;padding:20px 0;font-size:17px;font-weight:600;
+  cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:var(--ink)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--muted)}
+.faq-a p{padding-bottom:20px}
+.faq-item.open .faq-a{max-height:240px}
+.faq-q .plus{font-size:22px;color:var(--brand);transition:.3s}
+.faq-item.open .plus{transform:rotate(45deg)}
+
+/* Footer */
+footer{background:var(--ink);color:#aebbd8;padding:60px 0 30px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px}
+footer h4{color:#fff;font-size:15px;margin-bottom:14px}
+footer a{display:block;padding:5px 0;font-size:14.5px}
+footer a:hover{color:#fff}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top:22px;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:13.5px}
+
+/* Responsive */
+@media(max-width:920px){
+  .hero-grid,.product,.ebook,.calc-wrap,.foot-grid{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .gallery{position:static}
+}
+@media(max-width:640px){
+  .nav-links{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;
+    flex-direction:column;padding:20px 24px;border-bottom:1px solid var(--line);box-shadow:var(--shadow-md)}
+  .nav-links.open{display:flex}
+  .menu-toggle{display:block}
+  .grid-3{grid-template-columns:1fr}
+  .ebook{padding:28px}
+}
+</style>
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="topbar">
+    🎉 <b>Launch Offer:</b> Get 40% off the All-in-One Wealth System — instant digital download.
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">
+        <span class="logo-mark">CS</span>
+        <span>CapitalStack</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#features">Features</a>
+        <a href="#store">Store</a>
+        <a href="#free-guide">Free Guide</a>
+        <a href="#calculator">Calculator</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="#store" class="btn btn-primary" style="padding:10px 18px;font-size:14.5px">Get Access</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">⚡ Built for Clarity & Control</span>
+        <h1>Master your money without complex spreadsheets.</h1>
+        <p>Clean, automated personal finance templates, step-by-step blueprints, and calculators designed to help you budget, save, and build wealth faster.</p>
+        <div class="hero-actions">
+          <a href="#store" class="btn btn-primary btn-lg">Explore the Bundle</a>
+          <a href="#free-guide" class="btn btn-ghost btn-lg">Get Free Ebook</a>
+        </div>
+        <div class="trust-row">
+          <span><span class="check">✓</span> Instant Download</span>
+          <span><span class="check">✓</span> One-Time Payment</span>
+          <span><span class="check">✓</span> 30-Day Guarantee</span>
+        </div>
+      </div>
+
+      <!-- Product Mockup -->
+      <div class="mock">
+        <div class="cover">
+          <div class="tag">CAPITALSTACK SYSTEM V2.0</div>
+          <h3>The Complete Wealth & Budget OS</h3>
+          <div class="bar w85"></div>
+          <div class="bar w70"></div>
+          <div class="bar w50"></div>
+          <div class="mini-stats">
+            <div class="mini-stat">Savings Rate<b>+32.4%</b></div>
+            <div class="mini-stat">Net Worth<b>$48,900</b></div>
+          </div>
+        </div>
+        <div class="float-badge">⭐ 4.9/5 Rated by Readers</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Strip -->
+  <div class="strip">
+    <div class="container strip-inner">
+      <span>WORKS SEAMLESSLY WITH:</span>
+      <span>• Excel & Google Sheets</span>
+      <span>• Notion</span>
+      <span>• Desktop & Mobile PDF</span>
+      <span>• Lifetime Updates</span>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="center">
+        <div class="eyebrow">Why CapitalStack</div>
+        <h2>Everything you need to take control</h2>
+        <p class="lead">No bloat, no monthly subscriptions, and no finance degree required. Just plug in your numbers and see where every dollar goes.</p>
+      </div>
+      <div class="grid-3" style="margin-top:44px">
+        <div class="card">
+          <div class="icon">📊</div>
+          <h3>Automated Dashboards</h3>
+          <p>Pre-built formulas calculate your cash flow, savings rate, and expense ratios the moment you enter a number.</p>
+        </div>
+        <div class="card">
+          <div class="icon">📘</div>
+          <h3>Actionable Playbooks</h3>
+          <p>Straight-to-the-point guides covering emergency funds, debt payoff strategies, and beginner investing.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🔒</div>
+          <h3>100% Private & Local</h3>
+          <p>Your financial data stays on your own device—never synced to third-party servers or sold to advertisers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Store Product -->
+  <section class="section section-alt" id="store">
+    <div class="container product">
+      <div class="gallery">
+        <div class="gal-main" id="galMain" style="background:linear-gradient(135deg,#0f1a33,#1f4ed8);color:#fff;padding:44px;min-height:340px;display:flex;flex-direction:column;justify-content:center">
+          <span class="badge" style="background:rgba(255,255,255,.15);color:#fff;width:fit-content;margin-bottom:14px">FLAGSHIP BUNDLE</span>
+          <h3 id="galTitle" style="font-size:28px;margin-bottom:10px">All-in-One Personal Finance Kit</h3>
+          <p id="galDesc" style="color:#dbe3f2">Includes the Automated Budget Tracker, Net Worth Dashboard, Debt Snowball Planner, and 3 step-by-step PDF guides.</p>
+        </div>
+        <div class="gal-thumbs">
+          <div class="thumb active" data-title="All-in-One Personal Finance Kit" data-desc="Includes the Automated Budget Tracker, Net Worth Dashboard, Debt Snowball Planner, and 3 step-by-step PDF guides.">Overview</div>
+          <div class="thumb" data-title="Monthly Budget & Cash Flow" data-desc="Track income, fixed bills, and guilt-free spending with automatic 50/30/20 visual breakdowns.">Budget Sheet</div>
+          <div class="thumb" data-title="Net Worth & Goal Tracker" data-desc="Monitor your assets, liabilities, and emergency fund milestones month by month in one clean view.">Net Worth</div>
+          <div class="thumb" data-title="3 Digital Playbooks (PDF)" data-desc="Read on any phone, tablet, or laptop. Clear frameworks with zero filler.">PDF Guides</div>
+        </div>
+      </div>
+
+      <div>
+        <span class="eyebrow">BESTSELLER</span>
+        <h2 style="margin-top:6px">CapitalStack Complete Finance Bundle</h2>
+        <div class="rating">
+          <span class="stars">★★★★★</span>
+          <span><b>4.9</b> (180+ verified downloads)</span>
+        </div>
+        <div class="price-row">
+          <span class="price">$29</span>
+          <span class="strike">$49</span>
+          <span class="save">SAVE 40%</span>
+        </div>
+        <p style="color:var(--muted)">One-time purchase. Instant access to all templates, calculators, and guides forever.</p>
+
+        <ul class="bullets">
+          <li><span class="check">✓</span> <b>Automated Budget & Expense Tracker</b> (Excel & Google Sheets)</li>
+          <li><span class="check">✓</span> <b>Net Worth & Savings Goal Dashboard</b> with dynamic charts</li>
+          <li><span class="check">✓</span> <b>Debt Payoff & Emergency Fund Calculators</b></li>
+          <li><span class="check">✓</span> <b>3 Step-by-Step Finance Guides</b> (PDF, mobile-friendly)</li>
+        </ul>
+
+        <div class="buy-box">
+          <a href="#checkout" class="btn btn-primary btn-block btn-lg">Download Instant Access — $29</a>
+          <div class="secure-note">🔒 256-bit SSL Encrypted Checkout • Instant Email Delivery</div>
+          <div class="pay-icons">
+            <span class="pay">VISA</span>
+            <span class="pay">MASTERCARD</span>
+            <span class="pay">APPLE PAY</span>
+            <span class="pay">PAYPAL</span>
+          </div>
+        </div>
+
+        <!-- Product Details Tabs -->
+        <div class="tabs">
+          <div class="tab-btns">
+            <button class="tab-btn active" data-tab="t1">What's Included</button>
+            <button class="tab-btn" data-tab="t2">Compatibility</button>
+            <button class="tab-btn" data-tab="t3">Guarantee</button>
+          </div>
+          <div class="tab-panel active" id="t1">
+            You receive a single ZIP archive containing ready-to-use Excel (.xlsx) files, one-click Google Sheets copy links, and high-resolution PDF guides with a quick-start walkthrough.
+          </div>
+          <div class="tab-panel" id="t2">
+            Works on Windows, Mac, iOS, and Android using Microsoft Excel, Google Sheets (free), or Apple Numbers. No paid plugins required.
+          </div>
+          <div class="tab-panel" id="t3">
+            Try the entire system risk-free for 30 days. If it doesn't help you organize your finances, reply to your receipt email for a full refund.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Free Lead Magnet Ebook -->
+  <section class="section" id="free-guide">
+    <div class="container">
+      <div class="ebook">
+        <div>
+          <span class="badge" style="background:rgba(255,255,255,.15);color:#fff">FREE DOWNLOAD</span>
+          <h2 style="margin-top:14px">Start with The Budgeting Blueprint</h2>
+          <p>Not ready for the full bundle? Grab our free 8-page starter guide and learn how to set up a realistic monthly budget in under 20 minutes.</p>
+          <form class="ebook-form" id="ebookForm">
+            <input type="email" class="input" placeholder="Enter your best email..." required />
+            <button type="submit" class="btn btn-primary" style="background:#fff;color:var(--ink)">Send Free Guide</button>
+          </form>
+          <p id="ebookMsg" style="font-size:13.5px;margin-top:10px;color:#93c5fd"></p>
+        </div>
+        <div class="ebook-cover">
+          <div class="tag">FREE STARTER EBOOK • 8 PAGES</div>
+          <h3 style="font-size:24px;margin:8px 0 12px">The Budgeting Blueprint</h3>
+          <p style="color:var(--muted);font-size:14.5px;margin-bottom:14px">A simple, stress-free system to stop living paycheck to paycheck and automate your savings.</p>
+          <div class="bar w85"></div>
+          <div class="bar w70"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Savings & Compound Calculator -->
+  <section class="section section-alt" id="calculator">
+    <div class="container calc-wrap">
+      <div>
+        <div class="eyebrow">INTERACTIVE TOOL</div>
+        <h2>See what consistent saving actually builds</h2>
+        <p class="lead">Small monthly habits compound dramatically over time. Adjust the sliders to preview your potential future balance.</p>
+        <div class="guarantee" style="margin-top:28px;justify-content:flex-start">
+          <span class="shield">🛡️</span>
+          <div>
+            <b>30-Day Money-Back Guarantee</b><br/>
+            <span style="font-size:14px">Love the clarity it gives you, or get 100% of your money back.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-card">
+        <div class="field">
+          <label>Starting Amount <span class="val" id="initVal">$1,000</span></label>
+          <input type="range" id="initRange" min="0" max="25000" step="500" value="1000" />
+        </div>
+        <div class="field">
+          <label>Monthly Contribution <span class="val" id="moVal">$300</span></label>
+          <input type="range" id="moRange" min="50" max="3000" step="50" value="300" />
+        </div>
+        <div class="field">
+          <label>Time Horizon <span class="val" id="yrVal">10 Years</span></label>
+          <input type="range" id="yrRange" min="1" max="30" step="1" value="10" />
+        </div>
+        <div class="field">
+          <label>Estimated Annual Return <span class="val" id="rateVal">8%</span></label>
+          <input type="range" id="rateRange" min="1" max="15" step="0.5" value="8" />
+        </div>
+
+        <div class="result">
+          <div style="font-size:13px;font-weight:600;color:var(--muted)">PROJECTED FUTURE VALUE</div>
+          <div class="big" id="futureVal">$57,104</div>
+          <div class="breakdown">
+            <span>Total Contributed: <b id="contribVal">$37,000</b></span>
+            <span>Growth: <b id="growthVal" style="color:var(--green)">+$20,104</b></span>
+          </div>
+        </div>
+        <canvas id="growthChart" width="460" height="220" style="margin-top:16px"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section">
+    <div class="container">
+      <div class="center">
+        <div class="eyebrow">FEEDBACK</div>
+        <h2>Trusted by smart savers</h2>
+      </div>
+      <div class="grid-3" style="margin-top:40px">
+        <div class="t-card">
+          <div class="stars" style="margin-bottom:10px">★★★★★</div>
+          <p>"Finally a budget sheet that doesn't feel overwhelming. I set mine up in 15 minutes and found $240/month in subscriptions I forgot about."</p>
+          <div class="t-who">
+            <div class="avatar">MK</div>
+            <div><b>Martin K.</b><small>Verified Buyer</small></div>
+          </div>
+        </div>
+        <div class="t-card">
+          <div class="stars" style="margin-bottom:10px">★★★★★</div>
+          <p>"The net worth tracker keeps me motivated every single month. Clean design, zero bugs, and works right inside Google Sheets on my phone."</p>
+          <div class="t-who">
+            <div class="avatar">ES</div>
+            <div><b>Elena S.</b><small>Verified Buyer</small></div>
+          </div>
+        </div>
+        <div class="t-card">
+          <div class="stars" style="margin-bottom:10px">★★★★★</div>
+          <p>"Started with The Budgeting Blueprint free PDF and upgraded to the full bundle the same day. Worth way more than $29."</p>
+          <div class="t-who">
+            <div class="avatar">DL</div>
+            <div><b>Daniel L.</b><small>Verified Buyer</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-alt" id="faq">
+    <div class="container" style="max-width:780px">
+      <div class="center" style="margin-bottom:36px">
+        <div class="eyebrow">QUESTIONS</div>
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How do I receive my files after purchasing? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Immediately after checkout, you'll be redirected to your download page and receive an email with instant access links to all templates and PDFs.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do I need Microsoft Excel to use the templates? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Nope! Every template works in both Microsoft Excel and free Google Sheets with full formula and chart support.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Is this a subscription or a one-time payment? <span class="plus">+</span></button>
+        <div class="faq-a"><p>It's a strict one-time payment. You own the files forever and get free future version updates.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Can I use this with any currency? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Yes—there is a 1-click currency selector inside the dashboard so you can switch between $, €, £, лв., or any custom symbol.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <a href="#" class="logo" style="color:#fff;margin-bottom:12px">
+            <span class="logo-mark">CS</span>
+            <span>CapitalStack</span>
+          </a>
+          <p style="font-size:14.5px;max-width:300px">Practical digital finance tools, templates, and guides built to simplify your money.</p>
+        </div>
+        <div>
+          <h4>Products</h4>
+          <a href="#store">Finance Bundle</a>
+          <a href="#free-guide">Free Blueprint</a>
+          <a href="#calculator">Savings Calculator</a>
+        </div>
+        <div>
+          <h4>Resources</h4>
+          <a href="#features">Features</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Refund Policy</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 CapitalStack. All rights reserved.</span>
+        <span>Educational tools only — not financial advice.</span>
+      </div>
+    </div>
+  </footer>
+
+<script>
+// Mobile nav toggle
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+
+// Product gallery thumbnails
+document.querySelectorAll('.thumb').forEach(thumb => {
+  thumb.addEventListener('click', () => {
+    document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+    thumb.classList.add('active');
+    document.getElementById('galTitle').textContent = thumb.dataset.title;
+    document.getElementById('galDesc').textContent = thumb.dataset.desc;
+  });
+});
+
+// Product tabs
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+
+// Free ebook form handler
+document.getElementById('ebookForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const msg = document.getElementById('ebookMsg');
+  msg.textContent = '✓ Check your inbox! Your copy of The Budgeting Blueprint is on the way.';
+  e.target.reset();
+});
+
+// FAQ accordion
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    q.parentElement.classList.toggle('open');
+  });
+});
+
+// Compound Savings Calculator + Canvas Chart
+const initRange = document.getElementById('initRange');
+const moRange = document.getElementById('moRange');
+const yrRange = document.getElementById('yrRange');
+const rateRange = document.getElementById('rateRange');
+const canvas = document.getElementById('growthChart');
+const ctx = canvas.getContext('2d');
+
+function fmt(n) {
+  return '$' + Math.round(n).toLocaleString('en-US');
+}
+
+function updateCalc() {
+  const P = +initRange.value;
+  const PMT = +moRange.value;
+  const years = +yrRange.value;
+  const r = (+rateRange.value / 100) / 12;
+
+  document.getElementById('initVal').textContent = fmt(P);
+  document.getElementById('moVal').textContent = fmt(PMT);
+  document.getElementById('yrVal').textContent = years + (years === 1 ? ' Year' : ' Years');
+  document.getElementById('rateVal').textContent = rateRange.value + '%';
+
+  const balances = [P];
+  const contribs = [P];
+  let bal = P;
+  let totalContrib = P;
+
+  for (let y = 1; y <= years; y++) {
+    for (let m = 0; m < 12; m++) {
+      bal = (bal + PMT) * (1 + r);
+      totalContrib += PMT;
+    }
+    balances.push(bal);
+    contribs.push(totalContrib);
+  }
+
+  document.getElementById('futureVal').textContent = fmt(bal);
+  document.getElementById('contribVal').textContent = fmt(totalContrib);
+  document.getElementById('growthVal').textContent = '+' + fmt(bal - totalContrib);
+
+  drawChart(balances, contribs);
+}
+
+function drawChart(balances, contribs) {
+  const w = canvas.width;
+  const h = canvas.height;
+  const pad = 20;
+  ctx.clearRect(0, 0, w, h);
+
+  const maxVal = Math.max(...balances, 1);
+  const stepX = (w - pad * 2) / Math.max(balances.length - 1, 1);
+
+  // Subtle grid lines
+  ctx.strokeStyle = '#e6e9f0';
+  ctx.lineWidth = 1;
+  for (let i = 0; i <= 3; i++) {
+    const y = pad + ((h - pad * 2) / 3) * i;
+    ctx.beginPath();
+    ctx.moveTo(pad, y);
+    ctx.lineTo(w - pad, y);
+    ctx.stroke();
+  }
+
+  // Contributions line (dashed)
+  ctx.beginPath();
+  ctx.strokeStyle = '#6b7789';
+  ctx.setLineDash([5, 5]);
+  ctx.lineWidth = 2;
+  contribs.forEach((v, i) => {
+    const x = pad + i * stepX;
+    const y = h - pad - (v / maxVal) * (h - pad * 2);
+    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  });
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Total balance curve
+  ctx.beginPath();
+  ctx.strokeStyle = '#1f4ed8';
+  ctx.lineWidth = 3;
+  balances.forEach((v, i) => {
+    const x = pad + i * stepX;
+    const y = h - pad - (v / maxVal) * (h - pad * 2);
+    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  });
+  ctx.stroke();
+}
+
+[initRange, moRange, yrRange, rateRange].forEach(el => el.addEventListener('input', updateCalc));
+updateCalc();
+</script>
+</body>
+</html>
