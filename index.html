@@ -519,7 +519,7 @@ footer a:hover{color:var(--bg)}
 <script>
 (function () {
   const BASE_EUR = 21.99;
-  const CACHE_KEY = 'cs_rounded_price_v1';
+  const CACHE_KEY = 'cs_currency_state_v2';
 
   const COUNTRY_TO_CURRENCY = {
     BG: 'EUR', DE: 'EUR', FR: 'EUR', IT: 'EUR', ES: 'EUR', NL: 'EUR',
@@ -535,46 +535,69 @@ footer a:hover{color:var(--bg)}
 
   const ZERO_DECIMAL = new Set(['JPY', 'KRW', 'CLP', 'COP']);
 
-  function roundClean(amount, currency) {
-    if (currency === 'EUR') return '21.99';
-
+  function roundCleanAmount(amount, currency) {
+    if (currency === 'EUR') return 21.99;
     if (ZERO_DECIMAL.has(currency) || amount >= 500) {
-      return String(Math.round(amount / 50) * 50 || Math.round(amount));
+      return Math.round(amount / 50) * 50 || Math.round(amount);
     }
     if (amount >= 100) {
-      return String(Math.round(amount / 10) * 10);
+      return Math.round(amount / 10) * 10;
     }
     if (amount >= 10) {
-      return (Math.round(amount) - 0.01).toFixed(2);
+      return Number((Math.round(amount) - 0.01).toFixed(2));
     }
-    return String(Math.max(1, Math.round(amount)));
+    return Math.max(1, Math.round(amount));
   }
 
-  function formatRoundedLabel(currency, rate) {
-    if (!currency || currency === 'EUR') return '€21.99';
-    const raw = BASE_EUR * rate;
-    const roundedStr = roundClean(raw, currency);
-    const num = Number(roundedStr);
-    const hasDecimals = roundedStr.includes('.');
+  function formatCurrencyAmount(amount, currency) {
+    if (!currency || currency === 'EUR') {
+      const clean = Number(amount);
+      if (Number.isInteger(clean)) {
+        return '€' + clean.toLocaleString('de-DE');
+      }
+      return '€' + clean.toFixed(2).replace('.', ',');
+    }
 
+    const hasDecimals = !Number.isInteger(amount);
     try {
-      let out = new Intl.NumberFormat(undefined, {
+      let out = new Intl.NumberFormat('de-DE', {
         style: 'currency',
         currency,
         minimumFractionDigits: hasDecimals ? 2 : 0,
         maximumFractionDigits: hasDecimals ? 2 : 0
-      }).format(num);
+      }).format(amount);
 
       if (currency === 'UYU') {
         out = out.replace(/^\$|UYU/, '$U');
       }
       return out;
     } catch (_) {
-      return `${currency} ${roundedStr}`;
+      return `${currency} ${hasDecimals ? amount.toFixed(2) : amount}`;
     }
   }
 
-  function paintPrice(label) {
+  function getCurrencySymbol(currency) {
+    if (!currency || currency === 'EUR') return '€';
+    if (currency === 'UYU') return '$U';
+    try {
+      const parts = new Intl.NumberFormat('en', {
+        style: 'currency',
+        currency,
+        currencyDisplay: 'narrowSymbol'
+      }).formatToParts(1);
+      const sym = parts.find(p => p.type === 'currency');
+      return sym ? sym.value : currency;
+    } catch (_) {
+      return currency;
+    }
+  }
+
+  function paintIndexPrices(state) {
+    const currency = state.currency || 'EUR';
+    const rate = currency === 'EUR' ? 1 : (state.rate || 1);
+    const roundedEbook = currency === 'EUR' ? 21.99 : roundCleanAmount(BASE_EUR * rate, currency);
+    const label = formatCurrencyAmount(roundedEbook, currency);
+
     document.querySelectorAll('.price').forEach(el => {
       el.textContent = label;
     });
@@ -590,9 +613,11 @@ footer a:hover{color:var(--bg)}
       buyBtn.textContent = `Get Instant Ebook Access - ${label}`;
     }
 
-    document.querySelectorAll('#store a, #free-guide a, #faq button, footer a').forEach(el => {
-      if (/€21\.99|Get the Guide —|Get Instant Ebook Access -/.test(el.textContent)) {
-        el.textContent = el.textContent.replace(/(?:€21\.99|[A-Z]{3}\s?\d[\d.,]*|\$U?\s?\d[\d.,]*)/, label);
+    document.querySelectorAll('p, a, button').forEach(el => {
+      if (el.closest('form')) return;
+      if (el.children.length > 0) return;
+      if (/€21\.99/.test(el.textContent)) {
+        el.textContent = el.textContent.replace(/€21\.99/g, label);
       }
     });
   }
@@ -638,14 +663,25 @@ footer a:hover{color:var(--bg)}
     return guessCurrencyFromLocale();
   }
 
+  window.CSCurrency = {
+    baseEur: BASE_EUR,
+    roundCleanAmount,
+    formatCurrencyAmount,
+    getCurrencySymbol
+  };
+
   (async function runFastCurrency() {
-    paintPrice('€21.99');
+    const defaultState = { currency: 'EUR', rate: 1 };
+    paintIndexPrices(defaultState);
 
     try {
-      const cached = sessionStorage.getItem(CACHE_KEY);
-      if (cached) {
-        paintPrice(cached);
-        return;
+      const cachedRaw = sessionStorage.getItem(CACHE_KEY);
+      if (cachedRaw) {
+        const cached = JSON.parse(cachedRaw);
+        if (cached && cached.currency) {
+          paintIndexPrices(cached);
+          return;
+        }
       }
     } catch (_) {}
 
@@ -655,15 +691,15 @@ footer a:hover{color:var(--bg)}
     ]);
 
     if (!currency || currency === 'EUR') {
-      try { sessionStorage.setItem(CACHE_KEY, '€21.99'); } catch (_) {}
+      try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(defaultState)); } catch (_) {}
       return;
     }
 
     const rate = rateData && rateData.rates && rateData.rates[currency];
     if (typeof rate === 'number' && rate > 0) {
-      const label = formatRoundedLabel(currency, rate);
-      paintPrice(label);
-      try { sessionStorage.setItem(CACHE_KEY, label); } catch (_) {}
+      const nextState = { currency, rate };
+      paintIndexPrices(nextState);
+      try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(nextState)); } catch (_) {}
     }
   })();
 })();
