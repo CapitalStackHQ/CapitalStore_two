@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>CapitalStack — Premium Digital Finance Tools</title>
-<meta name="description" content="Premium digital finance tools, guides and calculators. Simple pricing, instant delivery, 30-day guarantee."/>
+<title>CapitalStack — Practical Finance Guides & Tools</title>
+<meta name="description" content="Practical digital finance guides, budgeting systems, and calculators. Instant delivery, 30-day guarantee."/>
 <style>
 :root{
   --ink:#0b1220;
@@ -53,12 +53,15 @@ h2{font-size:clamp(28px,4vw,40px);margin-bottom:14px}
 .lead{color:var(--muted);font-size:18px;max-width:640px}
 .center{text-align:center}.center .lead{margin-inline:auto}
 
-/* Announcement bar */
-.topbar{background:var(--ink);color:#dbe3f2;font-size:13.5px;text-align:center;padding:9px 16px}
+/* Announcement bar — balanced single-flow copy */
+.topbar{
+  background:var(--ink);color:#dbe3f2;font-size:13px;text-align:center;
+  padding:8px 16px;line-height:1.4;
+}
 .topbar b{color:#fff}
 
 /* Header */
-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);
   backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em}
@@ -112,14 +115,20 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);
 .card p{color:var(--muted);font-size:15px}
 
 /* Store product section */
-.product{display:grid;grid-template-columns:.9fr 1.1fr;gap:52px;align-items:start}
+.product{display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;align-items:start}
 .gallery{position:sticky;top:96px}
 .gal-main{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm)}
-.gal-thumbs{display:flex;gap:12px;margin-top:12px}
-.thumb{width:74px;height:74px;border-radius:10px;border:2px solid var(--line);cursor:pointer;
-  background:var(--bg-alt);display:grid;place-items:center;font-size:11px;color:var(--muted);text-align:center;padding:4px}
-.thumb.active{border-color:var(--brand)}
-.price-row{display:flex;align-items:baseline;gap:12px;margin:14px 0 6px}
+.gal-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.thumb{
+  min-height:58px;border-radius:12px;border:2px solid var(--line);cursor:pointer;
+  background:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:600;color:var(--ink-soft);text-align:center;
+  padding:8px 6px;line-height:1.25;transition:.15s ease;
+}
+.thumb:hover{border-color:#9bb3f5}
+.thumb.active{border-color:var(--brand);background:#eef2ff;color:var(--brand)}
+
+.price-row{display:flex;align-items:baseline;gap:12px;margin:14px 0 6px;flex-wrap:wrap}
 .price{font-size:38px;font-weight:800;letter-spacing:-.02em}
 .strike{color:var(--muted);text-decoration:line-through;font-size:20px}
 .save{background:#e8f7ee;color:var(--green);font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px}
@@ -129,16 +138,23 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);
 .bullets li{display:flex;gap:11px;color:var(--ink-soft)}
 .buy-box{border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:#fff;box-shadow:var(--shadow-sm)}
 .secure-note{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted);
-  font-size:13px;margin-top:12px}
-.pay-icons{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
-.pay{border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;color:var(--ink-soft);background:#fff}
+  font-size:13px;margin-top:12px;text-align:center}
+.pay-icons{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.pay{
+  border:1px solid var(--line);border-radius:8px;padding:6px 6px;
+  font-size:11.5px;font-weight:700;color:var(--ink-soft);background:#fff;text-align:center;
+}
 
-/* Tabs */
-.tabs{margin-top:38px;border-top:1px solid var(--line);padding-top:26px}
-.tab-btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.tab-btn{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:600;font-size:14px}
+/* Symmetrical Tabs */
+.tabs{margin-top:32px;border-top:1px solid var(--line);padding-top:24px}
+.tab-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.tab-btn{
+  padding:10px 12px;border-radius:10px;border:1px solid var(--line);
+  background:#fff;cursor:pointer;font-weight:600;font-size:13.5px;
+  color:var(--ink-soft);text-align:center;transition:.15s ease;
+}
 .tab-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
-.tab-panel{display:none;color:var(--ink-soft)}
+.tab-panel{display:none;color:var(--ink-soft);font-size:15px}
 .tab-panel.active{display:block}
 
 /* Free ebook */
@@ -162,7 +178,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);
 .field .val{color:var(--brand);font-weight:700}
 .result{background:var(--bg-alt);border-radius:14px;padding:20px;margin-top:8px}
 .result .big{font-size:34px;font-weight:800;color:var(--brand);letter-spacing:-.02em}
-.breakdown{display:flex;justify-content:space-between;font-size:14px;color:var(--ink-soft);margin-top:8px}
+.breakdown{display:flex;justify-content:space-between;font-size:14px;color:var(--ink-soft);margin-top:8px;gap:12px;flex-wrap:wrap}
 canvas{width:100%;height:220px}
 
 /* Testimonials */
@@ -181,11 +197,11 @@ canvas{width:100%;height:220px}
 /* FAQ */
 .faq-item{border-bottom:1px solid var(--line)}
 .faq-q{width:100%;text-align:left;background:none;border:0;padding:20px 0;font-size:17px;font-weight:600;
-  cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:var(--ink)}
+  cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--ink)}
 .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--muted)}
 .faq-a p{padding-bottom:20px}
 .faq-item.open .faq-a{max-height:240px}
-.faq-q .plus{font-size:22px;color:var(--brand);transition:.3s}
+.faq-q .plus{font-size:22px;color:var(--brand);transition:.3s;flex-shrink:0}
 .faq-item.open .plus{transform:rotate(45deg)}
 
 /* Footer */
@@ -210,6 +226,10 @@ footer a:hover{color:#fff}
   .menu-toggle{display:block}
   .grid-3{grid-template-columns:1fr}
   .ebook{padding:28px}
+  .gal-thumbs{grid-template-columns:repeat(2,1fr)}
+  .tab-btns{grid-template-columns:repeat(3,1fr);gap:6px}
+  .tab-btn{padding:9px 8px;font-size:12.5px}
+  .pay-icons{grid-template-columns:repeat(2,1fr)}
 }
 </style>
 </head>
@@ -217,7 +237,7 @@ footer a:hover{color:#fff}
 
   <!-- Announcement Bar -->
   <div class="topbar">
-    🎉 <b>Launch Offer:</b> Get 40% off the All-in-One Wealth System — instant digital download.
+    <b>Launch Offer:</b> 40% off the Finance Guide Bundle • Instant download
   </div>
 
   <!-- Header -->
@@ -229,8 +249,8 @@ footer a:hover{color:#fff}
       </a>
       <nav class="nav-links" id="navLinks">
         <a href="#features">Features</a>
-        <a href="#store">Store</a>
-        <a href="#free-guide">Free Guide</a>
+        <a href="#store">Guide</a>
+        <a href="#free-guide">Free Ebook</a>
         <a href="#calculator">Calculator</a>
         <a href="#faq">FAQ</a>
       </nav>
@@ -246,11 +266,11 @@ footer a:hover{color:#fff}
     <div class="container hero-grid">
       <div>
         <span class="badge">⚡ Built for Clarity & Control</span>
-        <h1>Master your money without complex spreadsheets.</h1>
-        <p>Clean, automated personal finance templates, step-by-step blueprints, and calculators designed to help you budget, save, and build wealth faster.</p>
+        <h1>Master your money without overcomplicated spreadsheets.</h1>
+        <p>Practical finance guides, clear budgeting blueprints, and interactive calculators designed to help you budget, save, and build wealth step by step.</p>
         <div class="hero-actions">
-          <a href="#store" class="btn btn-primary btn-lg">Explore the Bundle</a>
-          <a href="#free-guide" class="btn btn-ghost btn-lg">Get Free Ebook</a>
+          <a href="#store" class="btn btn-primary btn-lg">Get the Guide</a>
+          <a href="#free-guide" class="btn btn-ghost btn-lg">Free Starter Ebook</a>
         </div>
         <div class="trust-row">
           <span><span class="check">✓</span> Instant Download</span>
@@ -262,17 +282,17 @@ footer a:hover{color:#fff}
       <!-- Product Mockup -->
       <div class="mock">
         <div class="cover">
-          <div class="tag">CAPITALSTACK SYSTEM V2.0</div>
-          <h3>The Complete Wealth & Budget OS</h3>
+          <div class="tag">CAPITALSTACK PLAYBOOK</div>
+          <h3>The Budgeting & Wealth Blueprint</h3>
           <div class="bar w85"></div>
           <div class="bar w70"></div>
           <div class="bar w50"></div>
           <div class="mini-stats">
             <div class="mini-stat">Savings Rate<b>+32.4%</b></div>
-            <div class="mini-stat">Net Worth<b>$48,900</b></div>
+            <div class="mini-stat">Emergency Fund<b>6 Months</b></div>
           </div>
         </div>
-        <div class="float-badge">⭐ 4.9/5 Rated by Readers</div>
+        <div class="float-badge">⭐ 4.9/5 Reader Rating</div>
       </div>
     </div>
   </section>
@@ -280,10 +300,10 @@ footer a:hover{color:#fff}
   <!-- Trust Strip -->
   <div class="strip">
     <div class="container strip-inner">
-      <span>WORKS SEAMLESSLY WITH:</span>
-      <span>• Excel & Google Sheets</span>
-      <span>• Notion</span>
-      <span>• Desktop & Mobile PDF</span>
+      <span>BUILT FOR READERS WHO WANT:</span>
+      <span>• Clear Step-by-Step Guides</span>
+      <span>• Zero Fluff & Theory</span>
+      <span>• Phone & Laptop PDFs</span>
       <span>• Lifetime Updates</span>
     </div>
   </div>
@@ -293,70 +313,70 @@ footer a:hover{color:#fff}
     <div class="container">
       <div class="center">
         <div class="eyebrow">Why CapitalStack</div>
-        <h2>Everything you need to take control</h2>
-        <p class="lead">No bloat, no monthly subscriptions, and no finance degree required. Just plug in your numbers and see where every dollar goes.</p>
+        <h2>Simple rules that actually stick</h2>
+        <p class="lead">No finance jargon, no monthly subscriptions, and no overwhelming tables. Just clear frameworks you can put to work the same day.</p>
       </div>
       <div class="grid-3" style="margin-top:44px">
         <div class="card">
-          <div class="icon">📊</div>
-          <h3>Automated Dashboards</h3>
-          <p>Pre-built formulas calculate your cash flow, savings rate, and expense ratios the moment you enter a number.</p>
-        </div>
-        <div class="card">
           <div class="icon">📘</div>
-          <h3>Actionable Playbooks</h3>
-          <p>Straight-to-the-point guides covering emergency funds, debt payoff strategies, and beginner investing.</p>
+          <h3>Step-by-Step Ebook Chapters</h3>
+          <p>Walk through monthly budgeting, expense cuts, and savings targets with clear examples and checklists.</p>
         </div>
         <div class="card">
-          <div class="icon">🔒</div>
-          <h3>100% Private & Local</h3>
-          <p>Your financial data stays on your own device—never synced to third-party servers or sold to advertisers.</p>
+          <div class="icon">🎯</div>
+          <h3>Practical Money Habits</h3>
+          <p>Learn how to build an emergency buffer, avoid impulse leaks, and automate consistent savings.</p>
+        </div>
+        <div class="card">
+          <div class="icon">📱</div>
+          <h3>Read Anywhere</h3>
+          <p>Clean, mobile-friendly digital pages formatted for quick reference on your phone, tablet, or laptop.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Main Store Product -->
+  <!-- Ebook / Guide Showcase -->
   <section class="section section-alt" id="store">
     <div class="container product">
       <div class="gallery">
-        <div class="gal-main" id="galMain" style="background:linear-gradient(135deg,#0f1a33,#1f4ed8);color:#fff;padding:44px;min-height:340px;display:flex;flex-direction:column;justify-content:center">
-          <span class="badge" style="background:rgba(255,255,255,.15);color:#fff;width:fit-content;margin-bottom:14px">FLAGSHIP BUNDLE</span>
-          <h3 id="galTitle" style="font-size:28px;margin-bottom:10px">All-in-One Personal Finance Kit</h3>
-          <p id="galDesc" style="color:#dbe3f2">Includes the Automated Budget Tracker, Net Worth Dashboard, Debt Snowball Planner, and 3 step-by-step PDF guides.</p>
+        <div class="gal-main" id="galMain" style="background:linear-gradient(135deg,#0f1a33,#1f4ed8);color:#fff;padding:40px;min-height:320px;display:flex;flex-direction:column;justify-content:center">
+          <span class="badge" style="background:rgba(255,255,255,.15);color:#fff;width:fit-content;margin-bottom:14px">INSIDE THE EBOOK</span>
+          <h3 id="galTitle" style="font-size:27px;margin-bottom:10px">Complete Ebook & Starter Blueprint</h3>
+          <p id="galDesc" style="color:#dbe3f2">Covers the full budgeting system, monthly spending structure, emergency fund targets, and a practical savings action plan inside the ebook.</p>
         </div>
         <div class="gal-thumbs">
-          <div class="thumb active" data-title="All-in-One Personal Finance Kit" data-desc="Includes the Automated Budget Tracker, Net Worth Dashboard, Debt Snowball Planner, and 3 step-by-step PDF guides.">Overview</div>
-          <div class="thumb" data-title="Monthly Budget & Cash Flow" data-desc="Track income, fixed bills, and guilt-free spending with automatic 50/30/20 visual breakdowns.">Budget Sheet</div>
-          <div class="thumb" data-title="Net Worth & Goal Tracker" data-desc="Monitor your assets, liabilities, and emergency fund milestones month by month in one clean view.">Net Worth</div>
-          <div class="thumb" data-title="3 Digital Playbooks (PDF)" data-desc="Read on any phone, tablet, or laptop. Clear frameworks with zero filler.">PDF Guides</div>
+          <div class="thumb active" data-title="Complete Ebook & Starter Blueprint" data-desc="Covers the full budgeting system, monthly spending structure, emergency fund targets, and a practical savings action plan inside the ebook.">Ebook Overview</div>
+          <div class="thumb" data-title="Chapter 1: Monthly Budget Rules" data-desc="How to split income into essentials, goals, and everyday spending without feeling restricted.">Budget Rules</div>
+          <div class="thumb" data-title="Chapter 2: Cutting Hidden Leaks" data-desc="Spot recurring charges and low-value habits so more of your money stays in your pocket.">Expense Leaks</div>
+          <div class="thumb" data-title="Chapter 3: Savings & Compounding" data-desc="Build your safety net first, then use steady monthly contributions to grow long-term wealth.">Wealth Plan</div>
         </div>
       </div>
 
       <div>
-        <span class="eyebrow">BESTSELLER</span>
-        <h2 style="margin-top:6px">CapitalStack Complete Finance Bundle</h2>
+        <span class="eyebrow">DIGITAL GUIDE</span>
+        <h2 style="margin-top:6px">The Budgeting & Wealth Ebook</h2>
         <div class="rating">
           <span class="stars">★★★★★</span>
-          <span><b>4.9</b> (180+ verified downloads)</span>
+          <span><b>4.9</b> (180+ readers)</span>
         </div>
         <div class="price-row">
           <span class="price">$29</span>
           <span class="strike">$49</span>
           <span class="save">SAVE 40%</span>
         </div>
-        <p style="color:var(--muted)">One-time purchase. Instant access to all templates, calculators, and guides forever.</p>
+        <p style="color:var(--muted)">One-time purchase. Instant digital delivery straight to your inbox.</p>
 
         <ul class="bullets">
-          <li><span class="check">✓</span> <b>Automated Budget & Expense Tracker</b> (Excel & Google Sheets)</li>
-          <li><span class="check">✓</span> <b>Net Worth & Savings Goal Dashboard</b> with dynamic charts</li>
-          <li><span class="check">✓</span> <b>Debt Payoff & Emergency Fund Calculators</b></li>
-          <li><span class="check">✓</span> <b>3 Step-by-Step Finance Guides</b> (PDF, mobile-friendly)</li>
+          <li><span class="check">✓</span> <b>Full Ebook Guide</b> covering budgeting, saving, and habit building</li>
+          <li><span class="check">✓</span> <b>Monthly Allocation Framework</b> you can set up in 20 minutes</li>
+          <li><span class="check">✓</span> <b>Emergency Fund & Goal Roadmap</b> with clear milestones</li>
+          <li><span class="check">✓</span> <b>Instant PDF Access</b> readable on mobile and desktop</li>
         </ul>
 
         <div class="buy-box">
-          <a href="#checkout" class="btn btn-primary btn-block btn-lg">Download Instant Access — $29</a>
-          <div class="secure-note">🔒 256-bit SSL Encrypted Checkout • Instant Email Delivery</div>
+          <a href="#checkout" class="btn btn-primary btn-block btn-lg">Get Instant Ebook Access — $29</a>
+          <div class="secure-note">🔒 Encrypted Checkout • Instant Email Delivery</div>
           <div class="pay-icons">
             <span class="pay">VISA</span>
             <span class="pay">MASTERCARD</span>
@@ -365,21 +385,21 @@ footer a:hover{color:#fff}
           </div>
         </div>
 
-        <!-- Product Details Tabs -->
+        <!-- Symmetrical Product Details Tabs -->
         <div class="tabs">
           <div class="tab-btns">
-            <button class="tab-btn active" data-tab="t1">What's Included</button>
-            <button class="tab-btn" data-tab="t2">Compatibility</button>
+            <button class="tab-btn active" data-tab="t1">Inside Ebook</button>
+            <button class="tab-btn" data-tab="t2">Format</button>
             <button class="tab-btn" data-tab="t3">Guarantee</button>
           </div>
           <div class="tab-panel active" id="t1">
-            You receive a single ZIP archive containing ready-to-use Excel (.xlsx) files, one-click Google Sheets copy links, and high-resolution PDF guides with a quick-start walkthrough.
+            Inside the ebook, you get a clear step-by-step breakdown of how to structure your monthly budget, trim wasted spending, build a safety fund, and stay consistent every month.
           </div>
           <div class="tab-panel" id="t2">
-            Works on Windows, Mac, iOS, and Android using Microsoft Excel, Google Sheets (free), or Apple Numbers. No paid plugins required.
+            Delivered as a clean digital PDF guide that opens smoothly on iPhone, Android, Windows, Mac, and tablets with no extra software needed.
           </div>
           <div class="tab-panel" id="t3">
-            Try the entire system risk-free for 30 days. If it doesn't help you organize your finances, reply to your receipt email for a full refund.
+            Read and apply the guide risk-free for 30 days. If it doesn't bring clear value to how you manage your money, reach out for a full refund.
           </div>
         </div>
       </div>
@@ -391,19 +411,19 @@ footer a:hover{color:#fff}
     <div class="container">
       <div class="ebook">
         <div>
-          <span class="badge" style="background:rgba(255,255,255,.15);color:#fff">FREE DOWNLOAD</span>
+          <span class="badge" style="background:rgba(255,255,255,.15);color:#fff">FREE SAMPLE</span>
           <h2 style="margin-top:14px">Start with The Budgeting Blueprint</h2>
-          <p>Not ready for the full bundle? Grab our free 8-page starter guide and learn how to set up a realistic monthly budget in under 20 minutes.</p>
+          <p>Want a preview first? Grab the free 8-page starter edition and learn how to map out a simple monthly budget in under 20 minutes.</p>
           <form class="ebook-form" id="ebookForm">
             <input type="email" class="input" placeholder="Enter your best email..." required />
-            <button type="submit" class="btn btn-primary" style="background:#fff;color:var(--ink)">Send Free Guide</button>
+            <button type="submit" class="btn btn-primary" style="background:#fff;color:var(--ink)">Send Free Ebook</button>
           </form>
           <p id="ebookMsg" style="font-size:13.5px;margin-top:10px;color:#93c5fd"></p>
         </div>
         <div class="ebook-cover">
           <div class="tag">FREE STARTER EBOOK • 8 PAGES</div>
           <h3 style="font-size:24px;margin:8px 0 12px">The Budgeting Blueprint</h3>
-          <p style="color:var(--muted);font-size:14.5px;margin-bottom:14px">A simple, stress-free system to stop living paycheck to paycheck and automate your savings.</p>
+          <p style="color:var(--muted);font-size:14.5px;margin-bottom:14px">A clear, practical starter guide to stop living paycheck to paycheck and build steady savings habits.</p>
           <div class="bar w85"></div>
           <div class="bar w70"></div>
         </div>
@@ -417,7 +437,7 @@ footer a:hover{color:#fff}
       <div>
         <div class="eyebrow">INTERACTIVE TOOL</div>
         <h2>See what consistent saving actually builds</h2>
-        <p class="lead">Small monthly habits compound dramatically over time. Adjust the sliders to preview your potential future balance.</p>
+        <p class="lead">Small monthly habits add up fast over time. Move the sliders to see how steady contributions and compounding stack up.</p>
         <div class="guarantee" style="margin-top:28px;justify-content:flex-start">
           <span class="shield">🛡️</span>
           <div>
@@ -468,26 +488,26 @@ footer a:hover{color:#fff}
       <div class="grid-3" style="margin-top:40px">
         <div class="t-card">
           <div class="stars" style="margin-bottom:10px">★★★★★</div>
-          <p>"Finally a budget sheet that doesn't feel overwhelming. I set mine up in 15 minutes and found $240/month in subscriptions I forgot about."</p>
+          <p>"Super straightforward read. I applied the monthly budget breakdown the same evening and spotted $240/month in subscriptions I wasn't using."</p>
           <div class="t-who">
             <div class="avatar">MK</div>
-            <div><b>Martin K.</b><small>Verified Buyer</small></div>
+            <div><b>Martin K.</b><small>Verified Reader</small></div>
           </div>
         </div>
         <div class="t-card">
           <div class="stars" style="margin-bottom:10px">★★★★★</div>
-          <p>"The net worth tracker keeps me motivated every single month. Clean design, zero bugs, and works right inside Google Sheets on my phone."</p>
+          <p>"No fluff or confusing finance talk. The steps for building an emergency buffer and keeping savings automatic are easy to stick to."</p>
           <div class="t-who">
             <div class="avatar">ES</div>
-            <div><b>Elena S.</b><small>Verified Buyer</small></div>
+            <div><b>Elena S.</b><small>Verified Reader</small></div>
           </div>
         </div>
         <div class="t-card">
           <div class="stars" style="margin-bottom:10px">★★★★★</div>
-          <p>"Started with The Budgeting Blueprint free PDF and upgraded to the full bundle the same day. Worth way more than $29."</p>
+          <p>"Grabbed the free starter ebook first, saw how clean the structure was, and picked up the full guide right after."</p>
           <div class="t-who">
             <div class="avatar">DL</div>
-            <div><b>Daniel L.</b><small>Verified Buyer</small></div>
+            <div><b>Daniel L.</b><small>Verified Reader</small></div>
           </div>
         </div>
       </div>
@@ -502,20 +522,20 @@ footer a:hover{color:#fff}
         <h2>Frequently Asked Questions</h2>
       </div>
       <div class="faq-item">
-        <button class="faq-q">How do I receive my files after purchasing? <span class="plus">+</span></button>
-        <div class="faq-a"><p>Immediately after checkout, you'll be redirected to your download page and receive an email with instant access links to all templates and PDFs.</p></div>
+        <button class="faq-q">How do I receive the ebook after checkout? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Immediately after completing checkout, you'll get instant access to your download along with an email copy for easy access later.</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q">Do I need Microsoft Excel to use the templates? <span class="plus">+</span></button>
-        <div class="faq-a"><p>Nope! Every template works in both Microsoft Excel and free Google Sheets with full formula and chart support.</p></div>
+        <button class="faq-q">What is inside the guide? <span class="plus">+</span></button>
+        <div class="faq-a"><p>It covers practical monthly budgeting rules, cutting hidden expense leaks, setting up an emergency fund, and building consistent saving habits.</p></div>
       </div>
       <div class="faq-item">
         <button class="faq-q">Is this a subscription or a one-time payment? <span class="plus">+</span></button>
-        <div class="faq-a"><p>It's a strict one-time payment. You own the files forever and get free future version updates.</p></div>
+        <div class="faq-a"><p>It's a one-time payment with no recurring fees—you keep your copy and get any updated editions at no extra cost.</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q">Can I use this with any currency? <span class="plus">+</span></button>
-        <div class="faq-a"><p>Yes—there is a 1-click currency selector inside the dashboard so you can switch between $, €, £, лв., or any custom symbol.</p></div>
+        <button class="faq-q">Can I read it on my phone? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Yes—it's formatted as a clean PDF so you can read comfortably on your phone, tablet, or laptop.</p></div>
       </div>
     </div>
   </section>
@@ -529,16 +549,16 @@ footer a:hover{color:#fff}
             <span class="logo-mark">CS</span>
             <span>CapitalStack</span>
           </a>
-          <p style="font-size:14.5px;max-width:300px">Practical digital finance tools, templates, and guides built to simplify your money.</p>
+          <p style="font-size:14.5px;max-width:300px">Practical finance guides and calculators built to help you budget smarter and save consistently.</p>
         </div>
         <div>
-          <h4>Products</h4>
-          <a href="#store">Finance Bundle</a>
+          <h4>Guides</h4>
+          <a href="#store">Full Ebook</a>
           <a href="#free-guide">Free Blueprint</a>
           <a href="#calculator">Savings Calculator</a>
         </div>
         <div>
-          <h4>Resources</h4>
+          <h4>Explore</h4>
           <a href="#features">Features</a>
           <a href="#faq">FAQ</a>
         </div>
@@ -551,7 +571,7 @@ footer a:hover{color:#fff}
       </div>
       <div class="foot-bottom">
         <span>© 2026 CapitalStack. All rights reserved.</span>
-        <span>Educational tools only — not financial advice.</span>
+        <span>Educational guides only — not financial advice.</span>
       </div>
     </div>
   </footer>
@@ -562,7 +582,7 @@ const menuToggle = document.getElementById('menuToggle');
 const navLinks = document.getElementById('navLinks');
 menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
 
-// Product gallery thumbnails
+// Ebook chapter preview thumbnails
 document.querySelectorAll('.thumb').forEach(thumb => {
   thumb.addEventListener('click', () => {
     document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
