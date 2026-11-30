@@ -139,7 +139,6 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);
 .rating{display:flex;align-items:center;gap:8px;color:var(--ink-soft);font-size:14.5px;margin-bottom:18px}
 .stars{color:var(--gold);letter-spacing:2px}
 
-/* Natural bullet flow */
 .bullets{list-style:none;margin:20px 0 24px;display:grid;gap:12px}
 .bullets li{display:flex;align-items:flex-start;gap:10px;color:var(--ink-soft);font-size:15.5px;line-height:1.5}
 .bullets li b{color:var(--ink)}
@@ -153,7 +152,6 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);
   font-size:11.5px;font-weight:700;color:var(--ink-soft);background:#fff;text-align:center;
 }
 
-/* Symmetrical Tabs */
 .tabs{margin-top:32px;border-top:1px solid var(--line);padding-top:24px}
 .tab-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
 .tab-btn{
@@ -177,18 +175,6 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);
 .ebook-cover{background:#fff;color:var(--ink);border-radius:16px;padding:26px;box-shadow:var(--shadow-lg);transform:rotate(-2deg)}
 .ebook-cover .tag{font-size:11px;letter-spacing:.14em;font-weight:700;color:var(--gold)}
 
-/* Calculator */
-.calc-wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.calc-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:var(--shadow-md)}
-.field{margin-bottom:20px}
-.field label{display:flex;justify-content:space-between;font-weight:600;font-size:14px;margin-bottom:8px}
-.field input[type=range]{width:100%;accent-color:var(--brand)}
-.field .val{color:var(--brand);font-weight:700}
-.result{background:var(--bg-alt);border-radius:14px;padding:20px;margin-top:8px}
-.result .big{font-size:34px;font-weight:800;color:var(--brand);letter-spacing:-.02em}
-.breakdown{display:flex;justify-content:space-between;font-size:14px;color:var(--ink-soft);margin-top:8px;gap:12px;flex-wrap:wrap}
-canvas{width:100%;height:220px}
-
 /* Testimonials */
 .t-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm)}
 .t-card p{color:var(--ink-soft);font-size:15.5px}
@@ -196,11 +182,6 @@ canvas{width:100%;height:220px}
 .avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--brand),#4f7dff);
   color:#fff;display:grid;place-items:center;font-weight:700}
 .t-who small{color:var(--muted);display:block}
-
-/* Guarantee band */
-.guarantee{display:flex;gap:20px;align-items:center;justify-content:center;flex-wrap:wrap;
-  background:#fff;border:1px dashed var(--brand);border-radius:var(--radius);padding:26px;color:var(--ink-soft)}
-.guarantee .shield{font-size:40px}
 
 /* FAQ */
 .faq-item{border-bottom:1px solid var(--line)}
@@ -223,7 +204,7 @@ footer a:hover{color:#fff}
 
 /* Responsive */
 @media(max-width:920px){
-  .hero-grid,.product,.ebook,.calc-wrap,.foot-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-grid,.product,.ebook,.foot-grid{grid-template-columns:minmax(0,1fr)}
   .product > *{min-width:0}
   .grid-3{grid-template-columns:repeat(2,1fr)}
   .gallery{position:static}
@@ -262,7 +243,7 @@ footer a:hover{color:#fff}
         <a href="#features">Features</a>
         <a href="#store">Guide</a>
         <a href="#free-guide">Free Ebook</a>
-        <a href="#calculator">Calculator</a>
+        <a href="calculator.html">Calculator</a>
         <a href="#faq">FAQ</a>
       </nav>
       <div class="nav-cta">
@@ -396,7 +377,6 @@ footer a:hover{color:#fff}
           </div>
         </div>
 
-        <!-- Symmetrical Product Details Tabs -->
         <div class="tabs">
           <div class="tab-btns">
             <button class="tab-btn active" data-tab="t1">Inside Ebook</button>
@@ -442,55 +422,8 @@ footer a:hover{color:#fff}
     </div>
   </section>
 
-  <!-- Interactive Savings & Compound Calculator -->
-  <section class="section section-alt" id="calculator">
-    <div class="container calc-wrap">
-      <div>
-        <div class="eyebrow">INTERACTIVE TOOL</div>
-        <h2>See what consistent saving actually builds</h2>
-        <p class="lead">Small monthly habits add up fast over time. Move the sliders to see how steady contributions and compounding stack up.</p>
-        <div class="guarantee" style="margin-top:28px;justify-content:flex-start">
-          <span class="shield">🛡️</span>
-          <div>
-            <b>30-Day Money-Back Guarantee</b><br/>
-            <span style="font-size:14px">Love the clarity it gives you, or get 100% of your money back.</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="calc-card">
-        <div class="field">
-          <label>Starting Amount <span class="val" id="initVal">$1,000</span></label>
-          <input type="range" id="initRange" min="0" max="25000" step="500" value="1000" />
-        </div>
-        <div class="field">
-          <label>Monthly Contribution <span class="val" id="moVal">$300</span></label>
-          <input type="range" id="moRange" min="50" max="3000" step="50" value="300" />
-        </div>
-        <div class="field">
-          <label>Time Horizon <span class="val" id="yrVal">10 Years</span></label>
-          <input type="range" id="yrRange" min="1" max="30" step="1" value="10" />
-        </div>
-        <div class="field">
-          <label>Estimated Annual Return <span class="val" id="rateVal">8%</span></label>
-          <input type="range" id="rateRange" min="1" max="15" step="0.5" value="8" />
-        </div>
-
-        <div class="result">
-          <div style="font-size:13px;font-weight:600;color:var(--muted)">PROJECTED FUTURE VALUE</div>
-          <div class="big" id="futureVal">$57,104</div>
-          <div class="breakdown">
-            <span>Total Contributed: <b id="contribVal">$37,000</b></span>
-            <span>Growth: <b id="growthVal" style="color:var(--green)">+$20,104</b></span>
-          </div>
-        </div>
-        <canvas id="growthChart" width="460" height="220" style="margin-top:16px"></canvas>
-      </div>
-    </div>
-  </section>
-
   <!-- Testimonials -->
-  <section class="section">
+  <section class="section section-alt">
     <div class="container">
       <div class="center">
         <div class="eyebrow">FEEDBACK</div>
@@ -526,7 +459,7 @@ footer a:hover{color:#fff}
   </section>
 
   <!-- FAQ -->
-  <section class="section section-alt" id="faq">
+  <section class="section" id="faq">
     <div class="container" style="max-width:780px">
       <div class="center" style="margin-bottom:36px">
         <div class="eyebrow">QUESTIONS</div>
@@ -566,7 +499,7 @@ footer a:hover{color:#fff}
           <h4>Guides</h4>
           <a href="#store">Full Ebook</a>
           <a href="#free-guide">Free Blueprint</a>
-          <a href="#calculator">Savings Calculator</a>
+          <a href="calculator.html">Emergency Fund Calculator</a>
         </div>
         <div>
           <h4>Explore</h4>
@@ -588,12 +521,10 @@ footer a:hover{color:#fff}
   </footer>
 
 <script>
-// Mobile nav toggle
 const menuToggle = document.getElementById('menuToggle');
 const navLinks = document.getElementById('navLinks');
 menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
 
-// Ebook chapter preview thumbnails
 document.querySelectorAll('.thumb').forEach(thumb => {
   thumb.addEventListener('click', () => {
     document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
@@ -603,7 +534,6 @@ document.querySelectorAll('.thumb').forEach(thumb => {
   });
 });
 
-// Product tabs
 document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -613,7 +543,6 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
   });
 });
 
-// Free ebook form handler
 document.getElementById('ebookForm').addEventListener('submit', e => {
   e.preventDefault();
   const msg = document.getElementById('ebookMsg');
@@ -621,104 +550,11 @@ document.getElementById('ebookForm').addEventListener('submit', e => {
   e.target.reset();
 });
 
-// FAQ accordion
 document.querySelectorAll('.faq-q').forEach(q => {
   q.addEventListener('click', () => {
     q.parentElement.classList.toggle('open');
   });
 });
-
-// Compound Savings Calculator + Canvas Chart
-const initRange = document.getElementById('initRange');
-const moRange = document.getElementById('moRange');
-const yrRange = document.getElementById('yrRange');
-const rateRange = document.getElementById('rateRange');
-const canvas = document.getElementById('growthChart');
-const ctx = canvas.getContext('2d');
-
-function fmt(n) {
-  return '$' + Math.round(n).toLocaleString('en-US');
-}
-
-function updateCalc() {
-  const P = +initRange.value;
-  const PMT = +moRange.value;
-  const years = +yrRange.value;
-  const r = (+rateRange.value / 100) / 12;
-
-  document.getElementById('initVal').textContent = fmt(P);
-  document.getElementById('moVal').textContent = fmt(PMT);
-  document.getElementById('yrVal').textContent = years + (years === 1 ? ' Year' : ' Years');
-  document.getElementById('rateVal').textContent = rateRange.value + '%';
-
-  const balances = [P];
-  const contribs = [P];
-  let bal = P;
-  let totalContrib = P;
-
-  for (let y = 1; y <= years; y++) {
-    for (let m = 0; m < 12; m++) {
-      bal = (bal + PMT) * (1 + r);
-      totalContrib += PMT;
-    }
-    balances.push(bal);
-    contribs.push(totalContrib);
-  }
-
-  document.getElementById('futureVal').textContent = fmt(bal);
-  document.getElementById('contribVal').textContent = fmt(totalContrib);
-  document.getElementById('growthVal').textContent = '+' + fmt(bal - totalContrib);
-
-  drawChart(balances, contribs);
-}
-
-function drawChart(balances, contribs) {
-  const w = canvas.width;
-  const h = canvas.height;
-  const pad = 20;
-  ctx.clearRect(0, 0, w, h);
-
-  const maxVal = Math.max(...balances, 1);
-  const stepX = (w - pad * 2) / Math.max(balances.length - 1, 1);
-
-  // Subtle grid lines
-  ctx.strokeStyle = '#e6e9f0';
-  ctx.lineWidth = 1;
-  for (let i = 0; i <= 3; i++) {
-    const y = pad + ((h - pad * 2) / 3) * i;
-    ctx.beginPath();
-    ctx.moveTo(pad, y);
-    ctx.lineTo(w - pad, y);
-    ctx.stroke();
-  }
-
-  // Contributions line (dashed)
-  ctx.beginPath();
-  ctx.strokeStyle = '#6b7789';
-  ctx.setLineDash([5, 5]);
-  ctx.lineWidth = 2;
-  contribs.forEach((v, i) => {
-    const x = pad + i * stepX;
-    const y = h - pad - (v / maxVal) * (h - pad * 2);
-    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-  });
-  ctx.stroke();
-  ctx.setLineDash([]);
-
-  // Total balance curve
-  ctx.beginPath();
-  ctx.strokeStyle = '#1f4ed8';
-  ctx.lineWidth = 3;
-  balances.forEach((v, i) => {
-    const x = pad + i * stepX;
-    const y = h - pad - (v / maxVal) * (h - pad * 2);
-    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-  });
-  ctx.stroke();
-}
-
-[initRange, moRange, yrRange, rateRange].forEach(el => el.addEventListener('input', updateCalc));
-updateCalc();
 </script>
 </body>
 </html>
