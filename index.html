@@ -139,7 +139,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);
 .rating{display:flex;align-items:center;gap:8px;color:var(--ink-soft);font-size:14.5px;margin-bottom:18px}
 .stars{color:var(--gold);letter-spacing:2px}
 
-/* Fixed natural bullet flow */
+/* Natural bullet flow */
 .bullets{list-style:none;margin:20px 0 24px;display:grid;gap:12px}
 .bullets li{display:flex;align-items:flex-start;gap:10px;color:var(--ink-soft);font-size:15.5px;line-height:1.5}
 .bullets li b{color:var(--ink)}
@@ -223,7 +223,8 @@ footer a:hover{color:#fff}
 
 /* Responsive */
 @media(max-width:920px){
-  .hero-grid,.product,.ebook,.calc-wrap,.foot-grid{grid-template-columns:1fr}
+  .hero-grid,.product,.ebook,.calc-wrap,.foot-grid{grid-template-columns:minmax(0,1fr)}
+  .product > *{min-width:0}
   .grid-3{grid-template-columns:repeat(2,1fr)}
   .gallery{position:static}
 }
@@ -239,6 +240,7 @@ footer a:hover{color:#fff}
   .tab-btns{grid-template-columns:repeat(3,1fr);gap:6px}
   .tab-btn{padding:9px 8px;font-size:12.5px}
   .pay-icons{grid-template-columns:repeat(2,1fr)}
+  .buy-box .btn{white-space:normal;text-align:center;padding-left:16px;padding-right:16px}
 }
 </style>
 </head>
