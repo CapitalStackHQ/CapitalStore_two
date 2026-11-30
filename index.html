@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>CapitalStack — Practical Finance Guides & Tools</title>
 <meta name="description" content="Practical digital finance guides, budgeting blueprints, and tools. One-time payment, instant download, no subscription, 30-day guarantee."/>
+<link rel="preconnect" href="https://app.kit.com" crossorigin>
 <style>
 :root{
   --ink:#10221b;
@@ -167,10 +168,17 @@ header{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.9);
   color:var(--bg);box-shadow:var(--shadow-lg);border:1px solid rgba(201,168,106,.35)}
 .ebook h2{color:var(--bg)}
 .ebook p{color:#e6decb}
-.ebook-form{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
-.input{flex:1;min-width:220px;padding:14px 16px;border-radius:12px;border:1px solid rgba(201,168,106,.45);
-  background:rgba(250,246,239,.1);color:var(--bg);font-size:15px}
+.ebook-form{margin-top:22px;max-width:460px}
+.formkit-fields{display:flex;gap:10px;flex-wrap:wrap}
+.formkit-field{flex:1;min-width:220px}
+.formkit-alert{list-style:none;font-size:13.5px;padding:10px 14px;border-radius:10px;margin-bottom:10px}
+.formkit-alert:empty{display:none}
+.formkit-alert-success{background:rgba(201,168,106,.16);border:1px solid rgba(201,168,106,.45);color:var(--gold-bright)}
+.formkit-alert-error{background:rgba(190,80,70,.18);border:1px solid rgba(190,80,70,.45);color:#f0cfca}
+.input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(201,168,106,.45);
+  background:rgba(250,246,239,.1);color:var(--bg);font-size:15px;font-family:inherit;outline:none}
 .input::placeholder{color:#cfc5b0}
+.input:focus{border-color:var(--gold)}
 .ebook-cover{background:var(--bg);color:var(--ink);border-radius:16px;padding:26px;box-shadow:var(--shadow-lg);transform:rotate(-2deg)}
 .ebook-cover .tag{font-size:11px;letter-spacing:.14em;font-weight:700;color:var(--brand)}
 
@@ -410,11 +418,17 @@ footer a:hover{color:var(--bg)}
           <span class="badge" style="background:rgba(201,168,106,.2);color:var(--gold)">FREE SAMPLE</span>
           <h2 style="margin-top:14px">Start with The Budgeting Blueprint</h2>
           <p>Grab the free 8-page starter edition and see what you get inside the budgeting blueprint before stepping up to the €21.99 full guide.</p>
-          <form class="ebook-form" id="ebookForm">
-            <input type="email" class="input" placeholder="Enter your best email..." required />
-            <button type="submit" class="btn btn-gold">Send Free Starter Ebook</button>
-          </form>
-          <p id="ebookMsg" style="font-size:13.5px;margin-top:10px;color:var(--gold-bright)"></p>
+          <div class="ebook-form">
+            <form action="https://app.kit.com/forms/10173215/subscriptions" class="seva-form formkit-form" method="post" data-sv-form="10173215" data-uid="cf28fcda74" data-format="inline" data-version="5" data-options="{&quot;settings&quot;:{&quot;after_subscribe&quot;:{&quot;action&quot;:&quot;message&quot;,&quot;success_message&quot;:&quot;Success! Now check your email to confirm your subscription.&quot;,&quot;redirect_url&quot;:&quot;&quot;}}}">
+              <ul class="formkit-alert formkit-alert-error" data-element="errors" data-group="alert"></ul>
+              <div data-element="fields" data-stacked="false" class="seva-fields formkit-fields">
+                <div class="formkit-field">
+                  <input class="formkit-input input" name="email_address" aria-label="Email address" placeholder="name@gmail.com" required type="email" autocomplete="email" inputmode="email">
+                </div>
+                <button data-element="submit" class="formkit-submit btn btn-gold" type="submit"><span>Send Free Starter Ebook</span></button>
+              </div>
+            </form>
+          </div>
         </div>
         <div class="ebook-cover">
           <div class="tag">FREE STARTER EBOOK • 8 PAGES</div>
@@ -525,18 +539,12 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
   });
 });
 
-document.getElementById('ebookForm').addEventListener('submit', e => {
-  e.preventDefault();
-  const msg = document.getElementById('ebookMsg');
-  msg.textContent = '✓ Check your inbox! Your free 8-page starter edition of The Budgeting Blueprint is on the way.';
-  e.target.reset();
-});
-
 document.querySelectorAll('.faq-q').forEach(q => {
   q.addEventListener('click', () => {
     q.parentElement.classList.toggle('open');
   });
 });
 </script>
+<script src="https://f.convertkit.com/ckjs/ck.5.js"></script>
 </body>
 </html>
