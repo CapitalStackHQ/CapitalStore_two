@@ -517,6 +517,157 @@ footer a:hover{color:var(--bg)}
   </footer>
 
 <script>
+<script>
+(function () {
+  const BASE_EUR = 21.99;
+  const CACHE_KEY = 'cs_rounded_price_v1';
+
+  const COUNTRY_TO_CURRENCY = {
+    BG: 'EUR', DE: 'EUR', FR: 'EUR', IT: 'EUR', ES: 'EUR', NL: 'EUR',
+    AT: 'EUR', BE: 'EUR', PT: 'EUR', IE: 'EUR', FI: 'EUR', GR: 'EUR',
+    SK: 'EUR', SI: 'EUR', EE: 'EUR', LV: 'EUR', LT: 'EUR', CY: 'EUR',
+    MT: 'EUR', HR: 'EUR', LU: 'EUR',
+    US: 'USD', UY: 'UYU', GB: 'GBP', CH: 'CHF', CA: 'CAD', AU: 'AUD',
+    NZ: 'NZD', SE: 'SEK', NO: 'NOK', DK: 'DKK', PL: 'PLN', CZ: 'CZK',
+    HU: 'HUF', RO: 'RON', BR: 'BRL', AR: 'ARS', MX: 'MXN', CL: 'CLP',
+    CO: 'COP', PE: 'PEN', JP: 'JPY', KR: 'KRW', CN: 'CNY', IN: 'INR',
+    SG: 'SGD', HK: 'HKD', AE: 'AED', SA: 'SAR', ZA: 'ZAR', TR: 'TRY'
+  };
+
+  const ZERO_DECIMAL = new Set(['JPY', 'KRW', 'CLP', 'COP']);
+
+  function roundClean(amount, currency) {
+    if (currency === 'EUR') return '21.99';
+
+    if (ZERO_DECIMAL.has(currency) || amount >= 500) {
+      return String(Math.round(amount / 50) * 50 || Math.round(amount));
+    }
+    if (amount >= 100) {
+      return String(Math.round(amount / 10) * 10);
+    }
+    if (amount >= 10) {
+      return (Math.round(amount) - 0.01).toFixed(2);
+    }
+    return String(Math.max(1, Math.round(amount)));
+  }
+
+  function formatRoundedLabel(currency, rate) {
+    if (!currency || currency === 'EUR') return '€21.99';
+    const raw = BASE_EUR * rate;
+    const roundedStr = roundClean(raw, currency);
+    const num = Number(roundedStr);
+    const hasDecimals = roundedStr.includes('.');
+
+    try {
+      let out = new Intl.NumberFormat(undefined, {
+        style: 'currency',
+        currency,
+        minimumFractionDigits: hasDecimals ? 2 : 0,
+        maximumFractionDigits: hasDecimals ? 2 : 0
+      }).format(num);
+
+      if (currency === 'UYU') {
+        out = out.replace(/^\$|UYU/, '$U');
+      }
+      return out;
+    } catch (_) {
+      return `${currency} ${roundedStr}`;
+    }
+  }
+
+  function paintPrice(label) {
+    document.querySelectorAll('.price').forEach(el => {
+      el.textContent = label;
+    });
+
+    document.querySelectorAll('a[href="#store"]').forEach(el => {
+      if (el.textContent.includes('Get the Guide')) {
+        el.textContent = `Get the Guide — ${label}`;
+      }
+    });
+
+    const buyBtn = document.querySelector('.buy-box .btn');
+    if (buyBtn) {
+      buyBtn.textContent = `Get Instant Ebook Access - ${label}`;
+    }
+
+    document.querySelectorAll('#store a, #free-guide a, #faq button, footer a').forEach(el => {
+      if (/€21\.99|Get the Guide —|Get Instant Ebook Access -/.test(el.textContent)) {
+        el.textContent = el.textContent.replace(/(?:€21\.99|[A-Z]{3}\s?\d[\d.,]*|\$U?\s?\d[\d.,]*)/, label);
+      }
+    });
+  }
+
+  function guessCurrencyFromLocale() {
+    const lang = (navigator.language || '').toUpperCase();
+    const parts = lang.split('-');
+    const cc = parts[1] || '';
+    if (cc && COUNTRY_TO_CURRENCY[cc]) return COUNTRY_TO_CURRENCY[cc];
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    if (tz.includes('Montevideo')) return 'UYU';
+    if (tz.startsWith('America/New_York') || tz.startsWith('America/Chicago') || tz.startsWith('America/Denver') || tz.startsWith('America/Los_Angeles')) {
+      return 'USD';
+    }
+    return 'EUR';
+  }
+
+  async function fetchJsonFast(url, timeoutMs) {
+    const ctrl = new AbortController();
+    const id = setTimeout(() => ctrl.abort(), timeoutMs);
+    try {
+      const r = await fetch(url, { signal: ctrl.signal, cache: 'force-cache' });
+      if (!r.ok) return null;
+      return await r.json();
+    } catch (_) {
+      return null;
+    } finally {
+      clearTimeout(id);
+    }
+  }
+
+  async function detectCountry() {
+    const ipapi = await fetchJsonFast('https://ipapi.co/json/', 1600);
+    if (ipapi && (ipapi.country_code || ipapi.currency)) {
+      const cc = (ipapi.country_code || '').toUpperCase();
+      return COUNTRY_TO_CURRENCY[cc] || ipapi.currency || guessCurrencyFromLocale();
+    }
+    const ipwho = await fetchJsonFast('https://ipwho.is/', 1600);
+    if (ipwho && ipwho.success !== false && ipwho.country_code) {
+      const cc = String(ipwho.country_code).toUpperCase();
+      return COUNTRY_TO_CURRENCY[cc] || guessCurrencyFromLocale();
+    }
+    return guessCurrencyFromLocale();
+  }
+
+  (async function runFastCurrency() {
+    paintPrice('€21.99');
+
+    try {
+      const cached = sessionStorage.getItem(CACHE_KEY);
+      if (cached) {
+        paintPrice(cached);
+        return;
+      }
+    } catch (_) {}
+
+    const [currency, rateData] = await Promise.all([
+      detectCountry(),
+      fetchJsonFast('https://open.er-api.com/v6/latest/EUR', 1800)
+    ]);
+
+    if (!currency || currency === 'EUR') {
+      try { sessionStorage.setItem(CACHE_KEY, '€21.99'); } catch (_) {}
+      return;
+    }
+
+    const rate = rateData && rateData.rates && rateData.rates[currency];
+    if (typeof rate === 'number' && rate > 0) {
+      const label = formatRoundedLabel(currency, rate);
+      paintPrice(label);
+      try { sessionStorage.setItem(CACHE_KEY, label); } catch (_) {}
+    }
+  })();
+})();
 const menuToggle = document.getElementById('menuToggle');
 const navLinks = document.getElementById('navLinks');
 menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
