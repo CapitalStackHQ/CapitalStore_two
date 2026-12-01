@@ -64,12 +64,13 @@ header{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.92);
 .calc-hero h1{font-size:clamp(32px,5vw,48px);margin:12px 0 10px}
 .calc-hero p{color:var(--muted);font-size:17.5px;max-width:580px}
 
-/* Currency Bar right above the calculator */
+/* Toolbar right above the calculator */
 .curr-bar{
   display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
   background:var(--bg);border:1px solid var(--line);border-radius:14px;
   padding:12px 18px;margin-bottom:20px;box-shadow:var(--shadow-sm);
 }
+.curr-left{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
 .curr-label{font-size:13.5px;font-weight:700;color:var(--ink-soft);letter-spacing:.02em}
 .curr-pills{display:inline-flex;gap:8px;flex-wrap:wrap}
 .curr-btn{
@@ -83,6 +84,13 @@ header{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.92);
   background:var(--brand);border-color:var(--brand);color:var(--bg);
   box-shadow:0 4px 12px rgba(15,61,46,.18);
 }
+.clear-btn{
+  border:1px solid var(--line);background:var(--bg-alt);color:var(--ink-soft);
+  font-family:inherit;font-size:13px;font-weight:700;
+  padding:7px 13px;border-radius:10px;cursor:pointer;transition:.15s ease;
+  white-space:nowrap;
+}
+.clear-btn:hover{border-color:var(--brand);color:var(--brand);background:var(--bg)}
 
 /* Main Calculator Grid */
 .calc-main{padding:12px 0 88px}
@@ -111,6 +119,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.92);
   width:100%;border:0;background:transparent;outline:none;
   text-align:right;font-size:16px;font-weight:700;color:var(--ink);font-family:inherit;
 }
+.money-box input::placeholder{color:var(--muted);font-weight:500;opacity:.75}
 
 .total-line{
   border-top:1px solid var(--line);margin-top:14px;padding-top:16px;
@@ -193,14 +202,17 @@ footer{background:var(--brand-dark);color:#dfd6c3;padding:44px 0 28px;border-top
   <section class="calc-main">
     <div class="container calc-layout">
       <div>
-        <!-- Clean Currency Bar (Calculator-only) -->
+        <!-- Currency & Clear Toolbar -->
         <div class="curr-bar">
-          <span class="curr-label">Currency</span>
-          <div class="curr-pills" role="group" aria-label="Currency selector">
-            <button type="button" class="curr-btn active" data-curr="USD">$ USD</button>
-            <button type="button" class="curr-btn" data-curr="EUR">€ EUR</button>
-            <button type="button" class="curr-btn" data-curr="GBP">£ GBP</button>
+          <div class="curr-left">
+            <span class="curr-label">Currency</span>
+            <div class="curr-pills" role="group" aria-label="Currency selector">
+              <button type="button" class="curr-btn active" data-curr="USD">$ USD</button>
+              <button type="button" class="curr-btn" data-curr="EUR">€ EUR</button>
+              <button type="button" class="curr-btn" data-curr="GBP">£ GBP</button>
+            </div>
           </div>
+          <button type="button" class="clear-btn" id="clearAllBtn">Clear all</button>
         </div>
 
         <!-- Monthly essentials -->
@@ -209,32 +221,32 @@ footer{background:var(--brand-dark);color:#dfd6c3;padding:44px 0 28px;border-top
 
           <div class="input-row">
             <label for="rent">Rent / mortgage</label>
-            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="rent" min="0" step="any" value="0" /></div>
+            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="rent" min="0" step="any" placeholder="0" /></div>
           </div>
 
           <div class="input-row">
             <label for="utilities">Utilities &amp; phone</label>
-            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="utilities" min="0" step="any" value="0" /></div>
+            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="utilities" min="0" step="any" placeholder="0" /></div>
           </div>
 
           <div class="input-row">
             <label for="groceries">Groceries</label>
-            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="groceries" min="0" step="any" value="0" /></div>
+            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="groceries" min="0" step="any" placeholder="0" /></div>
           </div>
 
           <div class="input-row">
             <label for="transport">Transport</label>
-            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="transport" min="0" step="any" value="0" /></div>
+            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="transport" min="0" step="any" placeholder="0" /></div>
           </div>
 
           <div class="input-row">
             <label for="insurance">Insurance &amp; health</label>
-            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="insurance" min="0" step="any" value="0" /></div>
+            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="insurance" min="0" step="any" placeholder="0" /></div>
           </div>
 
           <div class="input-row">
             <label for="debt">Minimum debt payments</label>
-            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="debt" min="0" step="any" value="0" /></div>
+            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="debt" min="0" step="any" placeholder="0" /></div>
           </div>
 
           <div class="total-line">
@@ -263,12 +275,12 @@ footer{background:var(--brand-dark);color:#dfd6c3;padding:44px 0 28px;border-top
 
           <div class="input-row">
             <label for="savedSoFar">Saved so far</label>
-            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="savedSoFar" min="0" step="any" value="0" /></div>
+            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="savedSoFar" min="0" step="any" placeholder="0" /></div>
           </div>
 
           <div class="input-row">
             <label for="canSave">Can save per month</label>
-            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="canSave" min="0" step="any" value="0" /></div>
+            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="canSave" min="0" step="any" placeholder="0" /></div>
           </div>
         </div>
       </div>
@@ -314,6 +326,7 @@ footer{background:var(--brand-dark);color:#dfd6c3;padding:44px 0 28px;border-top
 
 <script>
 const expenseIds = ['rent', 'utilities', 'groceries', 'transport', 'insurance', 'debt'];
+const allInputIds = [...expenseIds, 'savedSoFar', 'canSave'];
 const BASE_USD = 23.99;
 
 const CURRENCY_CONFIG = {
@@ -422,6 +435,17 @@ function recalculate() {
     }
   }
 }
+
+document.getElementById('clearAllBtn').addEventListener('click', () => {
+  allInputIds.forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  selectedMonths = 6;
+  document.querySelectorAll('.cover-btn').forEach(btn => {
+    btn.classList.toggle('active', +btn.dataset.months === 6);
+  });
+  recalculate();
+});
 
 document.querySelectorAll('.curr-btn').forEach(btn => {
   btn.addEventListener('click', () => {
