@@ -209,10 +209,39 @@ header{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.9);
 footer{background:var(--brand-dark);color:#dfd6c3;padding:60px 0 30px;border-top:1px solid rgba(201,168,106,.25)}
 .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px}
 footer h4{color:var(--gold);font-size:15px;margin-bottom:14px}
-footer a{display:block;padding:5px 0;font-size:14.5px}
-footer a:hover{color:var(--bg)}
+footer a, .foot-link-btn{
+  display:block;padding:5px 0;font-size:14.5px;color:#dfd6c3;
+  background:none;border:0;font-family:inherit;text-align:left;cursor:pointer;
+}
+footer a:hover, .foot-link-btn:hover{color:var(--bg)}
 .foot-bottom{border-top:1px solid rgba(201,168,106,.18);margin-top:40px;padding-top:22px;
   display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:13.5px}
+
+/* Legal Popup Modal */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:100;background:rgba(9,40,30,.68);
+  backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px;
+}
+.modal-backdrop.open{display:flex}
+.modal-box{
+  background:var(--bg);color:var(--ink);border:1px solid var(--line);
+  border-radius:20px;max-width:620px;width:100%;max-height:85vh;
+  box-shadow:var(--shadow-lg);display:flex;flex-direction:column;overflow:hidden;
+}
+.modal-head{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:20px 24px;border-bottom:1px solid var(--line);background:var(--bg-alt);
+}
+.modal-head h3{font-size:20px;color:var(--brand)}
+.modal-close{
+  width:34px;height:34px;border-radius:10px;border:1px solid var(--line);
+  background:var(--bg);color:var(--ink);font-size:20px;line-height:1;
+  cursor:pointer;display:grid;place-items:center;
+}
+.modal-close:hover{border-color:var(--brand);color:var(--brand)}
+.modal-body{padding:24px;overflow-y:auto;font-size:15px;color:var(--ink-soft);display:grid;gap:14px}
+.modal-body h4{font-size:16px;color:var(--ink);margin-top:4px}
+.modal-foot{padding:16px 24px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;background:var(--bg)}
 
 /* Responsive */
 @media(max-width:920px){
@@ -504,9 +533,9 @@ footer a:hover{color:var(--bg)}
         </div>
         <div>
           <h4>Legal</h4>
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms of Service</a>
-          <a href="#">30-Day Guarantee</a>
+          <button type="button" class="foot-link-btn" data-legal="privacy">Privacy Policy</button>
+          <button type="button" class="foot-link-btn" data-legal="terms">Terms of Service</button>
+          <button type="button" class="foot-link-btn" data-legal="guarantee">30-Day Guarantee</button>
         </div>
       </div>
       <div class="foot-bottom">
@@ -515,6 +544,20 @@ footer a:hover{color:var(--bg)}
       </div>
     </div>
   </footer>
+
+  <!-- Legal Modal Popup -->
+  <div class="modal-backdrop" id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="legalModalTitle">Legal Information</h3>
+        <button type="button" class="modal-close" id="legalModalClose" aria-label="Close popup">×</button>
+      </div>
+      <div class="modal-body" id="legalModalBody"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-primary" id="legalModalOk" style="padding:10px 20px;font-size:14.5px">Got it</button>
+      </div>
+    </div>
+  </div>
 
 <script>
 (function () {
@@ -730,6 +773,73 @@ document.querySelectorAll('.faq-q').forEach(q => {
   q.addEventListener('click', () => {
     q.parentElement.classList.toggle('open');
   });
+});
+
+/* Legal Modal Logic */
+const LEGAL_CONTENT = {
+  privacy: {
+    title: 'Privacy Policy',
+    body: `
+      <p><b>Last updated:</b> 2026</p>
+      <h4>1. Information We Collect</h4>
+      <p>When you request the free starter ebook or purchase a digital guide, we collect only the details needed to deliver your files—such as your email address and basic order confirmation data processed securely by our payment and email providers.</p>
+      <h4>2. How We Use Your Data</h4>
+      <p>Your email is used to send your requested starter guide, purchase receipts, download links, and occasional practical finance tips. You can unsubscribe with one click at the bottom of any email.</p>
+      <h4>3. Calculator & Browser Storage</h4>
+      <p>Any numbers entered into the Emergency Fund Calculator stay locally in your browser and are never stored on our servers. We never sell or rent your personal information to third parties.</p>
+    `
+  },
+  terms: {
+    title: 'Terms of Service',
+    body: `
+      <p><b>Last updated:</b> 2026</p>
+      <h4>1. Educational Purpose Only</h4>
+      <p>All CapitalStack ebooks, guides, and calculators are provided strictly for general informational and educational purposes. Nothing on this site constitutes individualized financial, tax, investment, or legal advice.</p>
+      <h4>2. Digital License & One-Time Purchase</h4>
+      <p>Purchases grant a personal, non-transferable license to download and read the digital PDF guide on your personal devices. Sharing, reselling, or redistributing the files publicly is prohibited.</p>
+      <h4>3. Billing</h4>
+      <p>All guide purchases are one-time payments with instant digital delivery and no recurring subscription charges.</p>
+    `
+  },
+  guarantee: {
+    title: '30-Day Guarantee',
+    body: `
+      <p><b>Risk-Free Reading for 30 Days</b></p>
+      <h4>How It Works</h4>
+      <p>Read and apply <i>The Budgeting &amp; Wealth Blueprint</i> for a full 30 days after purchase. If you feel the guide did not give you clear, practical steps to organize your monthly budget and savings, reach out within 30 days of your order date with your purchase receipt for a full refund.</p>
+      <h4>No Subscriptions or Hidden Terms</h4>
+      <p>Your purchase is a single one-time payment—there are no subscriptions to cancel or hidden renewal fees.</p>
+    `
+  }
+};
+
+const legalModal = document.getElementById('legalModal');
+const legalModalTitle = document.getElementById('legalModalTitle');
+const legalModalBody = document.getElementById('legalModalBody');
+
+function openLegalModal(key) {
+  const entry = LEGAL_CONTENT[key];
+  if (!entry) return;
+  legalModalTitle.textContent = entry.title;
+  legalModalBody.innerHTML = entry.body;
+  legalModal.classList.add('open');
+}
+
+function closeLegalModal() {
+  legalModal.classList.remove('open');
+}
+
+document.querySelectorAll('[data-legal]').forEach(btn => {
+  btn.addEventListener('click', () => openLegalModal(btn.dataset.legal));
+});
+
+document.getElementById('legalModalClose').addEventListener('click', closeLegalModal);
+document.getElementById('legalModalOk').addEventListener('click', closeLegalModal);
+legalModal.addEventListener('click', (e) => {
+  if (e.target === legalModal) closeLegalModal();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && legalModal.classList.contains('open')) closeLegalModal();
 });
 </script>
 <script src="https://f.convertkit.com/ckjs/ck.5.js"></script>
