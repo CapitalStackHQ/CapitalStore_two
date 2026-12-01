@@ -49,12 +49,26 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
 /* Header */
 header{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.9);
   backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:12px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em}
 .logo-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand-dark));
   border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-size:15px;font-weight:800}
+.nav-right{display:flex;align-items:center;gap:16px}
 .back-link{font-size:14.5px;font-weight:600;color:var(--ink-soft);transition:.15s ease}
 .back-link:hover{color:var(--brand)}
+
+/* Compact Currency Switcher */
+.curr-switch{
+  display:inline-flex;align-items:center;background:var(--bg-alt);
+  border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;
+}
+.curr-btn{
+  border:0;background:transparent;color:var(--ink-soft);font-family:inherit;
+  font-size:12.5px;font-weight:700;padding:5px 9px;border-radius:7px;
+  cursor:pointer;transition:.15s ease;line-height:1.2;
+}
+.curr-btn:hover{color:var(--brand)}
+.curr-btn.active{background:var(--brand);color:var(--bg)}
 
 /* Page Hero */
 .calc-hero{
@@ -143,6 +157,8 @@ footer{background:var(--brand-dark);color:#dfd6c3;padding:44px 0 28px;border-top
   .input-row label{font-size:14.5px}
   .cover-grid{gap:8px}
   .summary-big{font-size:34px}
+  .back-link{font-size:13.5px}
+  .curr-btn{padding:5px 7px;font-size:12px}
 }
 </style>
 </head>
@@ -154,7 +170,14 @@ footer{background:var(--brand-dark);color:#dfd6c3;padding:44px 0 28px;border-top
         <span class="logo-mark">CS</span>
         <span>CapitalStack</span>
       </a>
-      <a href="index.html" class="back-link">← Back to main page</a>
+      <div class="nav-right">
+        <div class="curr-switch" role="group" aria-label="Currency selector">
+          <button type="button" class="curr-btn active" data-curr="EUR" title="Euro (€)">€ EUR</button>
+          <button type="button" class="curr-btn" data-curr="USD" title="US Dollar ($)">$ USD</button>
+          <button type="button" class="curr-btn" data-curr="GBP" title="British Pound (£)">£ GBP</button>
+        </div>
+        <a href="index.html" class="back-link">← Back to main page</a>
+      </div>
     </div>
   </header>
 
@@ -283,82 +306,43 @@ const expenseIds = ['rent', 'utilities', 'groceries', 'transport', 'insurance', 
 const CACHE_KEY = 'cs_currency_state_v2';
 const BASE_EUR = 21.99;
 
-const COUNTRY_TO_CURRENCY = {
-  BG: 'EUR', DE: 'EUR', FR: 'EUR', IT: 'EUR', ES: 'EUR', NL: 'EUR',
-  AT: 'EUR', BE: 'EUR', PT: 'EUR', IE: 'EUR', FI: 'EUR', GR: 'EUR',
-  SK: 'EUR', SI: 'EUR', EE: 'EUR', LV: 'EUR', LT: 'EUR', CY: 'EUR',
-  MT: 'EUR', HR: 'EUR', LU: 'EUR',
-  US: 'USD', UY: 'UYU', GB: 'GBP', CH: 'CHF', CA: 'CAD', AU: 'AUD',
-  NZ: 'NZD', SE: 'SEK', NO: 'NOK', DK: 'DKK', PL: 'PLN', CZ: 'CZK',
-  HU: 'HUF', RO: 'RON', BR: 'BRL', AR: 'ARS', MX: 'MXN', CL: 'CLP',
-  CO: 'COP', PE: 'PEN', JP: 'JPY', KR: 'KRW', CN: 'CNY', IN: 'INR',
-  SG: 'SGD', HK: 'HKD', AE: 'AED', SA: 'SAR', ZA: 'ZAR', TR: 'TRY'
+const CURRENCY_CONFIG = {
+  EUR: { symbol: '€', fallbackRate: 1 },
+  USD: { symbol: '$', fallbackRate: 1.09 },
+  GBP: { symbol: '£', fallbackRate: 0.85 }
 };
 
-const ZERO_DECIMAL = new Set(['JPY', 'KRW', 'CLP', 'COP']);
-
 let selectedMonths = 6;
-let activeCurrency = { currency: 'EUR', rate: 1 };
+let selectedCurrency = 'EUR';
+let ratesFromEur = { EUR: 1, USD: 1.09, GBP: 0.85 };
 
-function roundCleanAmount(amount, currency) {
-  if (currency === 'EUR') return Number(amount.toFixed(2));
-  if (ZERO_DECIMAL.has(currency) || amount >= 500) {
-    return Math.round(amount / 50) * 50 || Math.round(amount);
-  }
-  if (amount >= 100) {
-    return Math.round(amount / 10) * 10;
-  }
-  if (amount >= 10) {
-    return Number((Math.round(amount) - 0.01).toFixed(2));
-  }
-  return Math.max(1, Math.round(amount));
+function roundCleanAmount(amount) {
+  return Number((Math.round(amount) - 0.01).toFixed(2));
 }
 
-function getCurrencySymbol(currency) {
-  if (!currency || currency === 'EUR') return '€';
-  if (currency === 'UYU') return '$U';
-  try {
-    const parts = new Intl.NumberFormat('en', {
-      style: 'currency',
-      currency,
-      currencyDisplay: 'narrowSymbol'
-    }).formatToParts(1);
-    const sym = parts.find(p => p.type === 'currency');
-    return sym ? sym.value : currency;
-  } catch (_) {
-    return currency;
-  }
+function getSymbol() {
+  return (CURRENCY_CONFIG[selectedCurrency] || CURRENCY_CONFIG.EUR).symbol;
 }
 
 function fmtCalcMoney(n) {
   const safe = Math.max(0, Number(n) || 0);
   const rounded = Math.round(safe);
-  const sym = getCurrencySymbol(activeCurrency.currency);
-  return sym + rounded.toLocaleString('de-DE');
+  return getSymbol() + rounded.toLocaleString('en-US');
 }
 
 function fmtEbookPrice() {
-  const curr = activeCurrency.currency || 'EUR';
-  const rate = curr === 'EUR' ? 1 : (activeCurrency.rate || 1);
-  if (curr === 'EUR') return '€21.99';
-  const amt = roundCleanAmount(BASE_EUR * rate, curr);
-  const hasDecimals = !Number.isInteger(amt);
-  try {
-    let out = new Intl.NumberFormat('de-DE', {
-      style: 'currency',
-      currency: curr,
-      minimumFractionDigits: hasDecimals ? 2 : 0,
-      maximumFractionDigits: hasDecimals ? 2 : 0
-    }).format(amt);
-    if (curr === 'UYU') out = out.replace(/^\$|UYU/, '$U');
-    return out;
-  } catch (_) {
-    return `${curr} ${amt}`;
-  }
+  const sym = getSymbol();
+  if (selectedCurrency === 'EUR') return `${sym}21.99`;
+  const rate = ratesFromEur[selectedCurrency] || CURRENCY_CONFIG[selectedCurrency].fallbackRate;
+  const amt = roundCleanAmount(BASE_EUR * rate);
+  return `${sym}${amt.toFixed(2)}`;
 }
 
-function applyCurrencySymbols() {
-  const sym = getCurrencySymbol(activeCurrency.currency);
+function updateSwitcherUI() {
+  document.querySelectorAll('.curr-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.curr === selectedCurrency);
+  });
+  const sym = getSymbol();
   document.querySelectorAll('.curr-sym').forEach(el => {
     el.textContent = sym;
   });
@@ -369,7 +353,7 @@ function applyCurrencySymbols() {
 }
 
 function recalculate() {
-  applyCurrencySymbols();
+  updateSwitcherUI();
 
   const monthlyEssentials = expenseIds.reduce((sum, id) => {
     const val = parseFloat(document.getElementById(id).value);
@@ -419,79 +403,20 @@ function recalculate() {
   }
 }
 
-function guessCurrencyFromLocale() {
-  const lang = (navigator.language || '').toUpperCase();
-  const cc = (lang.split('-')[1] || '');
-  if (cc && COUNTRY_TO_CURRENCY[cc]) return COUNTRY_TO_CURRENCY[cc];
-  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-  if (tz.includes('Montevideo')) return 'UYU';
-  if (tz.startsWith('America/New_York') || tz.startsWith('America/Chicago') || tz.startsWith('America/Denver') || tz.startsWith('America/Los_Angeles')) {
-    return 'USD';
-  }
-  return 'EUR';
-}
-
-async function fetchJsonFast(url, timeoutMs) {
-  const ctrl = new AbortController();
-  const id = setTimeout(() => ctrl.abort(), timeoutMs);
-  try {
-    const r = await fetch(url, { signal: ctrl.signal, cache: 'force-cache' });
-    if (!r.ok) return null;
-    return await r.json();
-  } catch (_) {
-    return null;
-  } finally {
-    clearTimeout(id);
-  }
-}
-
-async function detectCurrencyCode() {
-  const ipapi = await fetchJsonFast('https://ipapi.co/json/', 1600);
-  if (ipapi && (ipapi.country_code || ipapi.currency)) {
-    const cc = (ipapi.country_code || '').toUpperCase();
-    return COUNTRY_TO_CURRENCY[cc] || ipapi.currency || guessCurrencyFromLocale();
-  }
-  const ipwho = await fetchJsonFast('https://ipwho.is/', 1600);
-  if (ipwho && ipwho.success !== false && ipwho.country_code) {
-    const cc = String(ipwho.country_code).toUpperCase();
-    return COUNTRY_TO_CURRENCY[cc] || guessCurrencyFromLocale();
-  }
-  return guessCurrencyFromLocale();
-}
-
-(async function initCalcCurrency() {
-  recalculate();
-  try {
-    const cachedRaw = sessionStorage.getItem(CACHE_KEY);
-    if (cachedRaw) {
-      const cached = JSON.parse(cachedRaw);
-      if (cached && cached.currency) {
-        activeCurrency = cached;
-        recalculate();
-        return;
-      }
-    }
-  } catch (_) {}
-
-  const [currency, rateData] = await Promise.all([
-    detectCurrencyCode(),
-    fetchJsonFast('https://open.er-api.com/v6/latest/EUR', 1800)
-  ]);
-
-  if (!currency || currency === 'EUR') {
-    activeCurrency = { currency: 'EUR', rate: 1 };
-    try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(activeCurrency)); } catch (_) {}
+document.querySelectorAll('.curr-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const next = btn.dataset.curr;
+    if (!CURRENCY_CONFIG[next]) return;
+    selectedCurrency = next;
+    try {
+      sessionStorage.setItem(CACHE_KEY, JSON.stringify({
+        currency: selectedCurrency,
+        rate: ratesFromEur[selectedCurrency]
+      }));
+    } catch (_) {}
     recalculate();
-    return;
-  }
-
-  const rate = rateData && rateData.rates && rateData.rates[currency];
-  if (typeof rate === 'number' && rate > 0) {
-    activeCurrency = { currency, rate };
-    try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(activeCurrency)); } catch (_) {}
-    recalculate();
-  }
-})();
+  });
+});
 
 document.querySelectorAll('input[type="number"]').forEach(input => {
   input.addEventListener('input', recalculate);
@@ -505,6 +430,35 @@ document.querySelectorAll('.cover-btn').forEach(btn => {
     recalculate();
   });
 });
+
+(async function initRatesAndCurrency() {
+  try {
+    const cachedRaw = sessionStorage.getItem(CACHE_KEY);
+    if (cachedRaw) {
+      const cached = JSON.parse(cachedRaw);
+      if (cached && CURRENCY_CONFIG[cached.currency]) {
+        selectedCurrency = cached.currency;
+      }
+    }
+  } catch (_) {}
+
+  recalculate();
+
+  try {
+    const ctrl = new AbortController();
+    const id = setTimeout(() => ctrl.abort(), 1800);
+    const res = await fetch('https://open.er-api.com/v6/latest/EUR', { signal: ctrl.signal, cache: 'force-cache' });
+    clearTimeout(id);
+    if (res.ok) {
+      const data = await res.json();
+      if (data && data.rates) {
+        if (typeof data.rates.USD === 'number') ratesFromEur.USD = data.rates.USD;
+        if (typeof data.rates.GBP === 'number') ratesFromEur.GBP = data.rates.GBP;
+        recalculate();
+      }
+    }
+  } catch (_) {}
+})();
 </script>
 </body>
 </html>
