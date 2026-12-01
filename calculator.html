@@ -209,32 +209,32 @@ footer{background:var(--brand-dark);color:#dfd6c3;padding:44px 0 28px;border-top
 
           <div class="input-row">
             <label for="rent">Rent / mortgage</label>
-            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="rent" min="0" step="10" value="0" /></div>
+            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="rent" min="0" step="any" value="0" /></div>
           </div>
 
           <div class="input-row">
             <label for="utilities">Utilities &amp; phone</label>
-            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="utilities" min="0" step="10" value="0" /></div>
+            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="utilities" min="0" step="any" value="0" /></div>
           </div>
 
           <div class="input-row">
             <label for="groceries">Groceries</label>
-            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="groceries" min="0" step="10" value="0" /></div>
+            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="groceries" min="0" step="any" value="0" /></div>
           </div>
 
           <div class="input-row">
             <label for="transport">Transport</label>
-            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="transport" min="0" step="10" value="0" /></div>
+            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="transport" min="0" step="any" value="0" /></div>
           </div>
 
           <div class="input-row">
             <label for="insurance">Insurance &amp; health</label>
-            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="insurance" min="0" step="10" value="0" /></div>
+            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="insurance" min="0" step="any" value="0" /></div>
           </div>
 
           <div class="input-row">
             <label for="debt">Minimum debt payments</label>
-            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="debt" min="0" step="10" value="0" /></div>
+            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="debt" min="0" step="any" value="0" /></div>
           </div>
 
           <div class="total-line">
@@ -263,12 +263,12 @@ footer{background:var(--brand-dark);color:#dfd6c3;padding:44px 0 28px;border-top
 
           <div class="input-row">
             <label for="savedSoFar">Saved so far</label>
-            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="savedSoFar" min="0" step="50" value="0" /></div>
+            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="savedSoFar" min="0" step="any" value="0" /></div>
           </div>
 
           <div class="input-row">
             <label for="canSave">Can save per month</label>
-            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="canSave" min="0" step="25" value="0" /></div>
+            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="canSave" min="0" step="any" value="0" /></div>
           </div>
         </div>
       </div>
@@ -334,10 +334,18 @@ function getSymbol() {
   return (CURRENCY_CONFIG[selectedCurrency] || CURRENCY_CONFIG.USD).symbol;
 }
 
-function fmtCalcMoney(n) {
+function cleanNumber(n) {
   const safe = Math.max(0, Number(n) || 0);
-  const rounded = Math.round(safe);
-  return getSymbol() + rounded.toLocaleString('en-US');
+  return Math.round((safe + Number.EPSILON) * 100) / 100;
+}
+
+function fmtCalcMoney(n) {
+  const exact = cleanNumber(n);
+  const isWhole = Math.abs(exact - Math.round(exact)) < 1e-9;
+  const formatted = isWhole
+    ? Math.round(exact).toLocaleString('en-US')
+    : exact.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return getSymbol() + formatted;
 }
 
 function fmtEbookPrice() {
@@ -365,16 +373,18 @@ function updateSwitcherUI() {
 function recalculate() {
   updateSwitcherUI();
 
-  const monthlyEssentials = expenseIds.reduce((sum, id) => {
-    const val = parseFloat(document.getElementById(id).value);
-    return sum + (Number.isFinite(val) && val > 0 ? val : 0);
-  }, 0);
+  const monthlyEssentials = cleanNumber(
+    expenseIds.reduce((sum, id) => {
+      const val = parseFloat(document.getElementById(id).value);
+      return sum + (Number.isFinite(val) && val > 0 ? val : 0);
+    }, 0)
+  );
 
-  const savedSoFar = Math.max(0, parseFloat(document.getElementById('savedSoFar').value) || 0);
-  const canSave = Math.max(0, parseFloat(document.getElementById('canSave').value) || 0);
+  const savedSoFar = cleanNumber(parseFloat(document.getElementById('savedSoFar').value) || 0);
+  const canSave = cleanNumber(parseFloat(document.getElementById('canSave').value) || 0);
 
-  const target = monthlyEssentials * selectedMonths;
-  const remaining = Math.max(0, target - savedSoFar);
+  const target = cleanNumber(monthlyEssentials * selectedMonths);
+  const remaining = cleanNumber(Math.max(0, target - savedSoFar));
   const pct = target > 0 ? Math.min(100, Math.round((savedSoFar / target) * 100)) : 0;
 
   document.getElementById('monthlyTotal').textContent = fmtCalcMoney(monthlyEssentials);
