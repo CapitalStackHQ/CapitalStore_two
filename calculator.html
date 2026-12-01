@@ -193,12 +193,12 @@ footer{background:var(--brand-dark);color:#dfd6c3;padding:44px 0 28px;border-top
   <section class="calc-main">
     <div class="container calc-layout">
       <div>
-        <!-- Clean Currency Bar -->
+        <!-- Clean Currency Bar (Calculator-only) -->
         <div class="curr-bar">
           <span class="curr-label">Currency</span>
           <div class="curr-pills" role="group" aria-label="Currency selector">
-            <button type="button" class="curr-btn active" data-curr="EUR">€ EUR</button>
-            <button type="button" class="curr-btn" data-curr="USD">$ USD</button>
+            <button type="button" class="curr-btn active" data-curr="USD">$ USD</button>
+            <button type="button" class="curr-btn" data-curr="EUR">€ EUR</button>
             <button type="button" class="curr-btn" data-curr="GBP">£ GBP</button>
           </div>
         </div>
@@ -209,37 +209,37 @@ footer{background:var(--brand-dark);color:#dfd6c3;padding:44px 0 28px;border-top
 
           <div class="input-row">
             <label for="rent">Rent / mortgage</label>
-            <div class="money-box"><span class="curr-sym">€</span><input type="number" id="rent" min="0" step="10" value="0" /></div>
+            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="rent" min="0" step="10" value="0" /></div>
           </div>
 
           <div class="input-row">
             <label for="utilities">Utilities &amp; phone</label>
-            <div class="money-box"><span class="curr-sym">€</span><input type="number" id="utilities" min="0" step="10" value="0" /></div>
+            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="utilities" min="0" step="10" value="0" /></div>
           </div>
 
           <div class="input-row">
             <label for="groceries">Groceries</label>
-            <div class="money-box"><span class="curr-sym">€</span><input type="number" id="groceries" min="0" step="10" value="0" /></div>
+            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="groceries" min="0" step="10" value="0" /></div>
           </div>
 
           <div class="input-row">
             <label for="transport">Transport</label>
-            <div class="money-box"><span class="curr-sym">€</span><input type="number" id="transport" min="0" step="10" value="0" /></div>
+            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="transport" min="0" step="10" value="0" /></div>
           </div>
 
           <div class="input-row">
             <label for="insurance">Insurance &amp; health</label>
-            <div class="money-box"><span class="curr-sym">€</span><input type="number" id="insurance" min="0" step="10" value="0" /></div>
+            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="insurance" min="0" step="10" value="0" /></div>
           </div>
 
           <div class="input-row">
             <label for="debt">Minimum debt payments</label>
-            <div class="money-box"><span class="curr-sym">€</span><input type="number" id="debt" min="0" step="10" value="0" /></div>
+            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="debt" min="0" step="10" value="0" /></div>
           </div>
 
           <div class="total-line">
             <span>Total per month</span>
-            <b id="monthlyTotal">€0</b>
+            <b id="monthlyTotal">$0</b>
           </div>
         </div>
 
@@ -263,12 +263,12 @@ footer{background:var(--brand-dark);color:#dfd6c3;padding:44px 0 28px;border-top
 
           <div class="input-row">
             <label for="savedSoFar">Saved so far</label>
-            <div class="money-box"><span class="curr-sym">€</span><input type="number" id="savedSoFar" min="0" step="50" value="0" /></div>
+            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="savedSoFar" min="0" step="50" value="0" /></div>
           </div>
 
           <div class="input-row">
             <label for="canSave">Can save per month</label>
-            <div class="money-box"><span class="curr-sym">€</span><input type="number" id="canSave" min="0" step="25" value="0" /></div>
+            <div class="money-box"><span class="curr-sym">$</span><input type="number" id="canSave" min="0" step="25" value="0" /></div>
           </div>
         </div>
       </div>
@@ -276,8 +276,8 @@ footer{background:var(--brand-dark);color:#dfd6c3;padding:44px 0 28px;border-top
       <!-- Live Target Summary -->
       <aside class="summary-card">
         <div class="summary-tag">Target Emergency Fund</div>
-        <div class="summary-big" id="targetAmount">€0</div>
-        <div class="summary-sub" id="remainingText">€0 remaining to reach your goal</div>
+        <div class="summary-big" id="targetAmount">$0</div>
+        <div class="summary-sub" id="remainingText">$0 remaining to reach your goal</div>
 
         <div class="progress-track">
           <div class="progress-fill" id="progressBar"></div>
@@ -299,7 +299,7 @@ footer{background:var(--brand-dark);color:#dfd6c3;padding:44px 0 28px;border-top
         </div>
 
         <a href="index.html#store" id="guideCtaBtn" class="btn btn-gold" style="width:100%;margin-top:22px">
-          Get the Guide — €21.99
+          Get the Guide — $23.99
         </a>
       </aside>
     </div>
@@ -314,25 +314,24 @@ footer{background:var(--brand-dark);color:#dfd6c3;padding:44px 0 28px;border-top
 
 <script>
 const expenseIds = ['rent', 'utilities', 'groceries', 'transport', 'insurance', 'debt'];
-const CACHE_KEY = 'cs_currency_state_v2';
-const BASE_EUR = 21.99;
+const BASE_USD = 23.99;
 
 const CURRENCY_CONFIG = {
-  EUR: { symbol: '€', fallbackRate: 1 },
-  USD: { symbol: '$', fallbackRate: 1.09 },
-  GBP: { symbol: '£', fallbackRate: 0.85 }
+  USD: { symbol: '$', fallbackRate: 1 },
+  EUR: { symbol: '€', fallbackRate: 0.92 },
+  GBP: { symbol: '£', fallbackRate: 0.77 }
 };
 
 let selectedMonths = 6;
-let selectedCurrency = 'EUR';
-let ratesFromEur = { EUR: 1, USD: 1.09, GBP: 0.85 };
+let selectedCurrency = 'USD';
+let ratesFromUsd = { USD: 1, EUR: 0.92, GBP: 0.77 };
 
 function roundCleanAmount(amount) {
   return Number((Math.round(amount) - 0.01).toFixed(2));
 }
 
 function getSymbol() {
-  return (CURRENCY_CONFIG[selectedCurrency] || CURRENCY_CONFIG.EUR).symbol;
+  return (CURRENCY_CONFIG[selectedCurrency] || CURRENCY_CONFIG.USD).symbol;
 }
 
 function fmtCalcMoney(n) {
@@ -343,9 +342,9 @@ function fmtCalcMoney(n) {
 
 function fmtEbookPrice() {
   const sym = getSymbol();
-  if (selectedCurrency === 'EUR') return `${sym}21.99`;
-  const rate = ratesFromEur[selectedCurrency] || CURRENCY_CONFIG[selectedCurrency].fallbackRate;
-  const amt = roundCleanAmount(BASE_EUR * rate);
+  if (selectedCurrency === 'USD') return `${sym}23.99`;
+  const rate = ratesFromUsd[selectedCurrency] || CURRENCY_CONFIG[selectedCurrency].fallbackRate;
+  const amt = roundCleanAmount(BASE_USD * rate);
   return `${sym}${amt.toFixed(2)}`;
 }
 
@@ -419,12 +418,6 @@ document.querySelectorAll('.curr-btn').forEach(btn => {
     const next = btn.dataset.curr;
     if (!CURRENCY_CONFIG[next]) return;
     selectedCurrency = next;
-    try {
-      sessionStorage.setItem(CACHE_KEY, JSON.stringify({
-        currency: selectedCurrency,
-        rate: ratesFromEur[selectedCurrency]
-      }));
-    } catch (_) {}
     recalculate();
   });
 });
@@ -442,29 +435,18 @@ document.querySelectorAll('.cover-btn').forEach(btn => {
   });
 });
 
-(async function initRatesAndCurrency() {
-  try {
-    const cachedRaw = sessionStorage.getItem(CACHE_KEY);
-    if (cachedRaw) {
-      const cached = JSON.parse(cachedRaw);
-      if (cached && CURRENCY_CONFIG[cached.currency]) {
-        selectedCurrency = cached.currency;
-      }
-    }
-  } catch (_) {}
-
+(async function fetchUsdRates() {
   recalculate();
-
   try {
     const ctrl = new AbortController();
     const id = setTimeout(() => ctrl.abort(), 1800);
-    const res = await fetch('https://open.er-api.com/v6/latest/EUR', { signal: ctrl.signal, cache: 'force-cache' });
+    const res = await fetch('https://open.er-api.com/v6/latest/USD', { signal: ctrl.signal, cache: 'force-cache' });
     clearTimeout(id);
     if (res.ok) {
       const data = await res.json();
       if (data && data.rates) {
-        if (typeof data.rates.USD === 'number') ratesFromEur.USD = data.rates.USD;
-        if (typeof data.rates.GBP === 'number') ratesFromEur.GBP = data.rates.GBP;
+        if (typeof data.rates.EUR === 'number') ratesFromUsd.EUR = data.rates.EUR;
+        if (typeof data.rates.GBP === 'number') ratesFromUsd.GBP = data.rates.GBP;
         recalculate();
       }
     }
