@@ -314,8 +314,8 @@ footer{background:var(--brand-dark);color:#dfd6c3;padding:44px 0 28px;border-top
           </div>
         </div>
 
-        <a href="index.html#store" id="guideCtaBtn" class="btn btn-gold" style="width:100%;margin-top:22px">
-          Get the Guide — $23.99
+        <a href="https://www.creem.io/payment/prod_5HM4N8NYmxwysgJM8x0hCk" id="guideCtaBtn" class="btn btn-gold" style="width:100%;margin-top:22px">
+          get the guide
         </a>
       </aside>
     </div>
@@ -331,21 +331,15 @@ footer{background:var(--brand-dark);color:#dfd6c3;padding:44px 0 28px;border-top
 <script>
 const expenseIds = ['rent', 'utilities', 'groceries', 'transport', 'insurance', 'debt'];
 const allInputIds = [...expenseIds, 'savedSoFar', 'canSave'];
-const BASE_USD = 23.99;
 
 const CURRENCY_CONFIG = {
-  USD: { symbol: '$', fallbackRate: 1 },
-  EUR: { symbol: '€', fallbackRate: 0.92 },
-  GBP: { symbol: '£', fallbackRate: 0.77 }
+  USD: { symbol: '$' },
+  EUR: { symbol: '€' },
+  GBP: { symbol: '£' }
 };
 
 let selectedMonths = 6;
 let selectedCurrency = 'USD';
-let ratesFromUsd = { USD: 1, EUR: 0.92, GBP: 0.77 };
-
-function roundCleanAmount(amount) {
-  return Number((Math.round(amount) - 0.01).toFixed(2));
-}
 
 function getSymbol() {
   return (CURRENCY_CONFIG[selectedCurrency] || CURRENCY_CONFIG.USD).symbol;
@@ -365,14 +359,6 @@ function fmtCalcMoney(n) {
   return getSymbol() + formatted;
 }
 
-function fmtEbookPrice() {
-  const sym = getSymbol();
-  if (selectedCurrency === 'USD') return `${sym}23.99`;
-  const rate = ratesFromUsd[selectedCurrency] || CURRENCY_CONFIG[selectedCurrency].fallbackRate;
-  const amt = roundCleanAmount(BASE_USD * rate);
-  return `${sym}${amt.toFixed(2)}`;
-}
-
 function updateSwitcherUI() {
   document.querySelectorAll('.curr-btn').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.curr === selectedCurrency);
@@ -383,7 +369,8 @@ function updateSwitcherUI() {
   });
   const cta = document.getElementById('guideCtaBtn');
   if (cta) {
-    cta.textContent = `Get the Guide — ${fmtEbookPrice()}`;
+    cta.textContent = 'get the guide';
+    cta.href = 'https://www.creem.io/payment/prod_5HM4N8NYmxwysgJM8x0hCk';
   }
 }
 
@@ -473,23 +460,7 @@ document.querySelectorAll('.cover-btn').forEach(btn => {
   });
 });
 
-(async function fetchUsdRates() {
-  recalculate();
-  try {
-    const ctrl = new AbortController();
-    const id = setTimeout(() => ctrl.abort(), 1800);
-    const res = await fetch('https://open.er-api.com/v6/latest/USD', { signal: ctrl.signal, cache: 'force-cache' });
-    clearTimeout(id);
-    if (res.ok) {
-      const data = await res.json();
-      if (data && data.rates) {
-        if (typeof data.rates.EUR === 'number') ratesFromUsd.EUR = data.rates.EUR;
-        if (typeof data.rates.GBP === 'number') ratesFromUsd.GBP = data.rates.GBP;
-        recalculate();
-      }
-    }
-  } catch (_) {}
-})();
+recalculate();
 </script>
 </body>
 </html>
