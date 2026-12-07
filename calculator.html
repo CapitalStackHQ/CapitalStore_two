@@ -1,1 +1,72 @@
-.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emergency Fund Calculator — CapitalStack</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#10221b;--soft:#2b4339;--muted:#5c7067;--line:#dfd6c3;--bg:#FAF6EF;--alt:#f2ece0;--brand:#0F3D2E;--dark:#09281e;--gold:#C9A86A;--gold2:#dfc28c}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}.container{max-width:1120px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:12px;font-weight:600;font-size:16px;cursor:pointer;border:1px solid transparent}
+.btn-primary{background:var(--brand);color:var(--bg)}.btn-gold{background:var(--gold);color:var(--dark)}
+.badge{display:inline-flex;gap:6px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(201,168,106,.18);color:var(--brand);border:1px solid rgba(201,168,106,.45)}
+header{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;justify-content:space-between;align-items:center;height:68px}
+.logo{display:flex;gap:10px;align-items:center;font-weight:800;font-size:20px}.logo-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--dark));border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold)}
+.curr-btn{border:1px solid var(--line);background:var(--alt);color:var(--soft);padding:7px 13px;border-radius:10px;cursor:pointer;font-weight:700}.curr-btn.active{background:var(--brand);color:var(--bg)}
+.cover-btn{padding:13px 10px;border-radius:12px;border:1px solid var(--line);background:var(--alt);font-size:17px;font-weight:700;cursor:pointer}.cover-btn.active{background:var(--brand);color:var(--bg)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:20px}
+.money-box{display:flex;align-items:center;gap:6px;background:var(--alt);border:1px solid var(--line);border-radius:12px;padding:10px 14px;width:150px}.money-box input{width:100%;border:0;background:transparent;outline:none;text-align:right;font-size:16px;font-weight:700;font-family:inherit}
+.summary{background:linear-gradient(160deg,var(--dark),var(--brand));color:var(--bg);border-radius:22px;padding:28px;border:1px solid rgba(201,168,106,.35)}
+.reveal{opacity:0;transform:translateY(12px);transition:.5s}.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){.layout{grid-template-columns:1fr!important}.summary{position:static!important}}
+@media(max-width:600px){.money-box{width:124px}}
+</style>
+</head>
+<body>
+<header><div class="container nav"><a href="index.html" class="logo"><span class="logo-mark">CS</span> CapitalStack</a><a href="index.html" style="font-weight:600;color:var(--soft)">← Back to main page</a></div></header>
+<section style="padding:44px 0 24px"><div class="container"><span class="badge">EMERGENCY FUND TOOL</span><h1 style="font-size:clamp(32px,5vw,48px);margin:12px 0 10px">Emergency fund calculator</h1><p style="color:var(--muted);max-width:580px">See how much cushion you need and how long it takes to build it.</p></div></section>
+<section style="padding:12px 0 88px"><div class="container layout" style="display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:start">
+<div>
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin-bottom:20px"><div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap"><span style="font-size:13.5px;font-weight:700">Currency</span><button class="curr-btn active" data-curr="USD">$ USD</button><button class="curr-btn" data-curr="EUR">€ EUR</button><button class="curr-btn" data-curr="GBP">£ GBP</button></div><button id="clearAllBtn" class="curr-btn">Clear all</button></div>
+<div class="panel"><h3>Monthly essentials</h3>
+<div style="display:grid;gap:8px;margin-top:14px">
+<label style="display:flex;justify-content:space-between;align-items:center">Rent / mortgage <span class="money-box"><span class="curr-sym">$</span><input type="number" id="rent" placeholder="0"></span></label>
+<label style="display:flex;justify-content:space-between;align-items:center">Utilities & phone <span class="money-box"><span class="curr-sym">$</span><input type="number" id="utilities" placeholder="0"></span></label>
+<label style="display:flex;justify-content:space-between;align-items:center">Groceries <span class="money-box"><span class="curr-sym">$</span><input type="number" id="groceries" placeholder="0"></span></label>
+<label style="display:flex;justify-content:space-between;align-items:center">Transport <span class="money-box"><span class="curr-sym">$</span><input type="number" id="transport" placeholder="0"></span></label>
+<label style="display:flex;justify-content:space-between;align-items:center">Insurance & health <span class="money-box"><span class="curr-sym">$</span><input type="number" id="insurance" placeholder="0"></span></label>
+<label style="display:flex;justify-content:space-between;align-items:center">Minimum debt payments <span class="money-box"><span class="curr-sym">$</span><input type="number" id="debt" placeholder="0"></span></label>
+</div><div style="display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:14px;padding-top:16px"><span>Total per month</span><b id="monthlyTotal" style="font-size:28px;color:var(--brand)">$0</b></div></div>
+<div class="panel"><h3>Months of cover</h3><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0"><button class="cover-btn" data-months="3">3</button><button class="cover-btn active" data-months="6">6</button><button class="cover-btn" data-months="9">9</button><button class="cover-btn" data-months="12">12</button></div><p style="color:var(--muted);font-size:14px">3 suits stable job + dual income. 6 is common default. 9–12 if self-employed or have dependents.</p></div>
+<div class="panel"><h3>Where you are</h3><label style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">Saved so far <span class="money-box"><span class="curr-sym">$</span><input type="number" id="savedSoFar" placeholder="0"></span></label><label style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">Can save per month <span class="money-box"><span class="curr-sym">$</span><input type="number" id="canSave" placeholder="0"></span></label></div>
+</div>
+<aside class="summary" style="position:sticky;top:92px"><div style="font-size:11.5px;letter-spacing:.14em;font-weight:700;color:var(--gold)">TARGET EMERGENCY FUND</div><div id="targetAmount" style="font-size:40px;font-weight:800">$0</div><div id="remainingText" style="color:#e6decb;font-size:14.5px;margin-bottom:22px">$0 remaining</div><div style="height:10px;background:rgba(250,246,239,.16);border-radius:999px;overflow:hidden;margin-bottom:22px"><div id="progressBar" style="height:100%;width:0%;background:var(--gold)"></div></div><div style="display:grid;gap:12px;background:rgba(250,246,239,.08);border:1px solid rgba(201,168,106,.22);border-radius:14px;padding:16px"><div style="display:flex;justify-content:space-between"><span>Current progress</span><b id="progressPct">0%</b></div><div style="display:flex;justify-content:space-between"><span>Months of cover</span><b id="monthsLabel">6 months</b></div><div style="display:flex;justify-content:space-between"><span>Estimated time to goal</span><b id="timeToGoal">—</b></div></div><a href="https://www.creem.io/payment/prod_5HM4N8NYmxwysgJM8x0hCk" class="btn btn-gold" style="width:100%;margin-top:22px">get the guide</a></aside>
+</div></section>
+<footer style="background:var(--dark);color:#dfd6c3;padding:44px 0 28px"><div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:13.5px"><span>Educational content only, not individualized financial advice.</span><span>© 2026 CapitalStack. All rights reserved.</span></div></footer>
+<script>
+let months=6,curr='USD';const sym={USD:'$',EUR:'€',GBP:'£'};
+function clean(n){return Math.max(0,Math.round((Number(n)||0)*100)/100)}
+function fmt(n){const e=clean(n);return sym[curr]+(Number.isInteger(e)?e.toLocaleString('en-US'):e.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}))}
+function recalc(){
+ document.querySelectorAll('.curr-btn').forEach(b=>{if(b.dataset.curr) b.classList.toggle('active',b.dataset.curr===curr)});
+ document.querySelectorAll('.curr-sym').forEach(el=>el.textContent=sym[curr]);
+ let monthly=0;['rent','utilities','groceries','transport','insurance','debt'].forEach(id=>monthly+=clean(document.getElementById(id).value));
+ const saved=clean(document.getElementById('savedSoFar').value),can=clean(document.getElementById('canSave').value);
+ const target=clean(monthly*months),rem=clean(Math.max(0,target-saved)),pct=target>0?Math.min(100,Math.round(saved/target*100)):0;
+ document.getElementById('monthlyTotal').textContent=fmt(monthly);document.getElementById('targetAmount').textContent=fmt(target);document.getElementById('progressPct').textContent=pct+'%';document.getElementById('monthsLabel').textContent=months+' months';document.getElementById('progressBar').style.width=pct+'%';
+ const remEl=document.getElementById('remainingText'),timeEl=document.getElementById('timeToGoal');
+ if(target===0){remEl.textContent='Enter your monthly essentials to calculate your target.';timeEl.textContent='—';}
+ else if(rem===0){remEl.textContent='Goal reached! Your emergency cushion is funded.';timeEl.textContent='Complete';}
+ else{remEl.textContent=fmt(rem)+' remaining to reach your goal';if(can<=0)timeEl.textContent='Add monthly savings';else{const need=Math.ceil(rem/can),y=Math.floor(need/12),m=need%12;timeEl.textContent=need===1?'1 month':y===0?m+' months':m===0?y+' year'+(y>1?'s':''):y+'y '+m+'m';}}
+}
+document.querySelectorAll('.curr-btn').forEach(b=>{if(b.dataset.curr) b.addEventListener('click',()=>{curr=b.dataset.curr;recalc();})});
+document.querySelectorAll('.cover-btn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.cover-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');months=+b.dataset.months;recalc();}));
+document.querySelectorAll('input[type=number]').forEach(i=>i.addEventListener('input',recalc));
+document.getElementById('clearAllBtn').addEventListener('click',()=>{['rent','utilities','groceries','transport','insurance','debt','savedSoFar','canSave'].forEach(id=>document.getElementById(id).value='');months=6;document.querySelectorAll('.cover-btn').forEach(b=>b.classList.toggle('active',+b.dataset.months===6));recalc();});
+recalc();
+</script>
+</body>
+</html>
