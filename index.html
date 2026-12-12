@@ -2,72 +2,379 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF7F0">
+<meta name="color-scheme" content="light">
+<meta name="description" content="From Messy Money to Automatic Money in 30 Days. A 49-page ebook for people who hate math: three accounts, a 10-minute payday routine, a debt plan, and 15 worksheets. $23.99, one payment.">
 <title>CapitalStack — From Messy Money to Automatic Money in 30 Days</title>
+<link rel="preconnect" href="https://app.kit.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#0A0A0A;--card:#1A1A1A;--line:#2A2A2A;--lime:#A3C500;--lime-dark:#8FB200;--white:#FFF;--muted:#B8B8B8;--muted2:#D8D8D8}
-body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--white);line-height:1.6}
-a{color:inherit;text-decoration:none}.container{max-width:1100px;margin:0 auto;padding:0 20px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:700;font-size:14px;border:1px solid transparent;cursor:pointer}
-.btn-primary{background:var(--lime);color:#0A0A0A}.btn-ghost{background:#fff;color:#0A0A0A}
-.badge{display:inline-flex;gap:8px;background:#1A1A1A;color:#D8D8D8;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;border:1px solid #2A2A2A}
-.dot{width:8px;height:8px;background:var(--lime);border-radius:50%}
-h1{font-size:48px;line-height:1.05}h2{font-size:30px}
-.section{padding:64px 0}.lead{font-size:18px;color:var(--muted2);margin-top:14px}
-.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
-.small{font-size:14px;color:var(--muted)}.list{list-style:none;margin-top:12px}.list li{padding-left:20px;position:relative;margin-bottom:7px;color:var(--muted2)}
-.list li:before{content:"✓";position:absolute;left:0;color:var(--lime);font-weight:800}
-header{position:sticky;top:0;z-index:50;background:#0A0A0A;border-bottom:1px solid #2A2A2A}
-.nav{display:flex;justify-content:space-between;align-items:center;height:68px}
-.logo{font-weight:800;font-size:21px;display:flex;gap:9px;align-items:center}.logo-mark{width:36px;height:36px;border-radius:10px;background:var(--lime);color:#0A0A0A;display:grid;place-items:center}
-.links{display:flex;gap:26px;align-items:center}.links a{font-size:14px;font-weight:600}
-#menuBtn{display:none;width:44px;height:44px;border:none;background:var(--lime);border-radius:12px;font-size:20px;cursor:pointer}
-.mobile{display:none;border-top:1px solid #2A2A2A;padding:10px 20px 16px;background:#1A1A1A}.mobile a{display:block;padding:12px 0;font-weight:600;border-bottom:1px solid #2A2A2A}.mobile.open{display:block}
-.thumb{height:52px;border-radius:12px;border:2px solid #2A2A2A;cursor:pointer;background:#1A1A1A;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:600}.thumb.active{background:var(--lime);color:#0A0A0A;border-color:var(--lime)}
-.tab-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tab-btn{padding:10px;border-radius:10px;border:1px solid #2A2A2A;background:#1A1A1A;color:#D8D8D8;cursor:pointer;font-weight:600}.tab-btn.active{background:var(--lime);color:#0A0A0A}
-.tab-panel{display:none;color:var(--muted2)}.tab-panel.active{display:block}
-.input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid #2A2A2A;background:#1A1A1A;color:#fff}
-.faq-item{border-bottom:1px solid #2A2A2A}.faq-q{width:100%;text-align:left;background:none;border:0;padding:20px 0;font-size:17px;font-weight:600;color:#fff;display:flex;justify-content:space-between;cursor:pointer}.faq-a{max-height:0;overflow:hidden;transition:.3s;color:var(--muted)}.faq-item.open .faq-a{max-height:260px}
-footer{background:#000;padding:48px 0 90px;border-top:1px solid #2A2A2A}.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}.foot ul{list-style:none}.foot li{margin-bottom:8px;font-size:14px;color:#B8B8B8}.foot-link-btn{display:block;padding:5px 0;color:#B8B8B8;background:none;border:0;cursor:pointer;text-align:left}
-.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:20px;z-index:100}.modal-backdrop.open{display:flex}.modal-box{background:#0A0A0A;border:1px solid #2A2A2A;border-radius:20px;max-width:620px;width:100%;max-height:85vh;display:flex;flex-direction:column;overflow:hidden}.modal-head{display:flex;justify-content:space-between;padding:20px 24px;border-bottom:1px solid #2A2A2A;background:#1A1A1A}.modal-body{padding:24px;overflow-y:auto;color:var(--muted2);display:grid;gap:14px}
-.sticky{position:fixed;left:0;right:0;bottom:0;background:#0A0A0A;border-top:1px solid #2A2A2A;padding:12px 16px;display:none;z-index:40}.sticky a{display:flex;justify-content:center;background:var(--lime);color:#0A0A0A;padding:14px;border-radius:999px;font-weight:800}
-@media(max-width:850px){h1{font-size:34px}.grid-2,.grid-3,.foot{grid-template-columns:1fr}.links{display:none}#menuBtn{display:block}.sticky{display:block}}
+:root{
+  --bg:#FBF7F0; --band:#F3EBDD; --card:#FFFFFF;
+  --line:#E4D9C6;
+  --ink:#1C2430; --muted:#55606E; --faint:#5F6B78;
+  --coral:#C74324; --coral-hover:#B03A1F;
+  --teal:#176B5B; --teal-soft:rgba(23,107,91,.1);
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--bg)}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:13px 24px;border-radius:12px;font-weight:800;font-size:15px;border:1.5px solid transparent;cursor:pointer;touch-action:manipulation;transition:background-color .2s,transform .1s}
+.btn:active{transform:scale(.985)}
+.btn-primary{background:var(--coral);color:#fff}
+.btn-primary:hover{background:var(--coral-hover)}
+.btn-ghost{background:#fff;color:var(--ink);border-color:#C4AF87}
+.btn-ghost:hover{border-color:var(--teal)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--teal-soft);color:var(--teal);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;border:1px solid rgba(23,107,91,.3)}
+.dot{width:8px;height:8px;background:var(--teal);border-radius:50%}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.7rem,7vw,4.2rem);line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+h1 em,h2 em{color:var(--coral);font-style:italic}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,5vw,2.9rem);line-height:1.1;text-wrap:balance}
+h3{line-height:1.3}
+.section{padding:64px 0}
+.section.band{background:var(--band);border-block:1px solid var(--line)}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
+.lead{font-size:18px;color:var(--muted);margin-top:16px;max-width:36em}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 10px 28px rgba(28,36,48,.06)}
+.small{font-size:15px;color:var(--muted)}
+.list{list-style:none;margin-top:16px}
+.list li{padding-left:26px;position:relative;margin-bottom:10px;color:var(--muted)}
+.list li:before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:800}
+.list b{color:var(--ink)}
+header{position:sticky;top:0;z-index:50;background:rgba(251,247,240,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;justify-content:space-between;align-items:center;height:70px;gap:16px}
+.logo{font-family:var(--serif);font-weight:600;font-size:1.65rem;line-height:1;color:var(--ink)}
+.logo span{color:var(--coral)}
+.links{display:flex;gap:26px;align-items:center}
+.links a{font-size:15px;font-weight:600}
+.links a:hover{color:var(--coral)}
+#menuBtn{display:none;width:46px;height:46px;border:1.5px solid #C4AF87;background:#fff;color:var(--ink);border-radius:12px;font-size:20px;cursor:pointer}
+.mobile{display:none;border-top:1px solid var(--line);padding:8px 20px 16px;background:#fff}
+.mobile a{display:block;padding:13px 0;font-weight:600;border-bottom:1px solid var(--line)}
+.mobile a:last-child{border-bottom:0}
+.mobile.open{display:block}
+.book-panel{background:var(--band);border:1px solid var(--line);border-radius:14px;padding:26px}
+.book-panel .tag{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--teal)}
+.book-panel h3{font-family:var(--serif);font-weight:500;font-size:1.9rem;line-height:1.12;margin:10px 0 8px}
+.book-panel p{color:var(--muted);font-size:15px}
+.price-row{display:flex;gap:12px;margin-top:16px}
+.price-box{flex:1;border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;font-size:14px;color:var(--muted)}
+.price-box b{display:block;color:var(--teal);font-size:1.15rem;margin-top:2px}
+.thumb{min-height:52px;padding:8px;border-radius:12px;border:1.5px solid #C4AF87;cursor:pointer;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;font-weight:700;touch-action:manipulation}
+.thumb:hover{border-color:var(--teal)}
+.thumb.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+#galTitle{font-family:var(--serif);font-weight:500;font-size:1.7rem;line-height:1.15}
+.price{font-family:var(--serif);font-size:3rem;font-weight:600;line-height:1;margin-top:16px}
+.tab-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tab-btn{min-height:48px;padding:10px 6px;border-radius:12px;border:1.5px solid #C4AF87;background:#fff;color:var(--ink);cursor:pointer;font:inherit;font-size:14px;font-weight:700}
+.tab-btn:hover{border-color:var(--teal)}
+.tab-btn.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.tab-panel{display:none;color:var(--muted);padding-top:16px}
+.tab-panel.active{display:block}
+.signup label{display:block;font-weight:700;font-size:1.02rem;margin-bottom:10px}
+.free-form{display:flex;gap:10px;flex-wrap:wrap}
+.free-form .formkit-fields{display:flex;gap:10px;flex-wrap:wrap;flex:1}
+.free-form .formkit-field{flex:1;min-width:220px}
+.formkit-alert{list-style:none;font-size:.95rem;padding:12px 14px;border-radius:10px;margin-bottom:12px;width:100%}
+.formkit-alert:empty{display:none}
+.formkit-alert-success{background:var(--teal-soft);border:1px solid rgba(23,107,91,.4);color:var(--ink)}
+.formkit-alert-error{background:rgba(199,67,36,.09);border:1px solid rgba(199,67,36,.45);color:#8F2D15}
+.input{width:100%;height:58px;padding:0 18px;border-radius:12px;border:1.5px solid #C4AF87;background:#fff;color:var(--ink);font:inherit;font-size:16px;-webkit-appearance:none;appearance:none;transition:border-color .2s,box-shadow .2s}
+.input::placeholder{color:#7A8492}
+.input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(23,107,91,.18)}
+.note{margin-top:12px;font-size:.9rem;color:var(--faint)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;text-align:left;background:none;border:0;padding:20px 2px;font:inherit;font-size:17px;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:18px;cursor:pointer}
+.faq-q span{flex:none;color:var(--coral);font-size:1.5rem;font-weight:500;line-height:1;transition:transform .25s}
+.faq-item.open .faq-q span{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s;color:var(--muted)}
+.faq-a p{padding:0 2px 20px;max-width:42em}
+.faq-item.open .faq-a{max-height:300px}
+footer{background:var(--band);padding:52px 0 110px;border-top:1px solid var(--line)}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}
+.foot h4{margin-bottom:12px;font-size:15px}
+.foot ul{list-style:none}
+.foot li{margin-bottom:9px;font-size:15px;color:var(--muted)}
+.foot a:hover{color:var(--coral)}
+.foot-link-btn{display:block;padding:3px 0;color:var(--muted);background:none;border:0;cursor:pointer;text-align:left;font:inherit;font-size:15px}
+.foot-link-btn:hover{color:var(--coral)}
+.foot-bottom{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--faint)}
+.modal-backdrop{position:fixed;inset:0;background:rgba(28,36,48,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:100}
+.modal-backdrop.open{display:flex}
+.modal-box{background:#fff;border:1px solid var(--line);border-radius:18px;max-width:620px;width:100%;max-height:85vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 70px rgba(28,36,48,.3)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line);background:var(--band)}
+.modal-head h3{font-family:var(--serif);font-weight:500;font-size:1.6rem}
+.modal-body{padding:24px;overflow-y:auto;color:var(--muted);display:grid;gap:14px}
+.modal-body a{color:var(--teal);font-weight:600}
+#legalModalClose{width:38px;height:38px;border-radius:10px;border:1.5px solid #C4AF87;background:#fff;color:var(--ink);font-size:18px;cursor:pointer}
+.modal-foot{padding:16px 24px;border-top:1px solid var(--line);display:flex;justify-content:flex-end}
+.sticky{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.98);border:1px solid var(--line);border-radius:16px;padding:12px;display:none;z-index:40;box-shadow:0 18px 44px rgba(28,36,48,.22)}
+.sticky a{display:flex;justify-content:center;background:var(--coral);color:#fff;padding:15px;border-radius:12px;font-weight:800}
+@media(max-width:850px){
+  .section{padding:48px 0}
+  .grid-2,.grid-3,.foot{grid-template-columns:1fr}
+  .links{display:none}
+  #menuBtn{display:block}
+  .sticky{display:block}
+  .free-form,.free-form .formkit-fields{flex-direction:column}
+  .free-form .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-<header><div class="container nav"><a href="#" class="logo"><span class="logo-mark">CS</span> CapitalStack</a><nav class="links"><a href="#features">Inside</a><a href="#store">Guide</a><a href="#free-guide">Free Sample</a><a href="calculator.html">Calculator</a><a href="#faq">FAQ</a><a href="https://www.creem.io/payment/prod_5HM4N8NYmxwysgJM8x0hCk" class="btn btn-primary" style="min-height:40px">Get Access ↗</a></nav><button id="menuBtn">☰</button></div><div class="mobile" id="mobileMenu"><a href="#features">Inside</a><a href="#store">Guide</a><a href="#free-guide">Free Sample</a><a href="calculator.html">Calculator</a><a href="#faq">FAQ</a><a href="https://www.creem.io/payment/prod_5HM4N8NYmxwysgJM8x0hCk" style="color:var(--lime);font-weight:800">Get Access — $23.99 →</a></div></header>
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">Capital<span>Stack</span></a>
+    <nav class="links">
+      <a href="#features">Inside</a>
+      <a href="#store">Guide</a>
+      <a href="#free-guide">Free ebook</a>
+      <a href="calculator.html">Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://www.creem.io/payment/prod_5HM4N8NYmxwysgJM8x0hCk" class="btn btn-primary" style="min-height:44px;padding:10px 20px">Get the guide</a>
+    </nav>
+    <button id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+  <div class="mobile" id="mobileMenu">
+    <a href="#features">Inside</a>
+    <a href="#store">Guide</a>
+    <a href="#free-guide">Free ebook</a>
+    <a href="calculator.html">Calculator</a>
+    <a href="#faq">FAQ</a>
+    <a href="https://www.creem.io/payment/prod_5HM4N8NYmxwysgJM8x0hCk" style="color:var(--coral);font-weight:800">Get the guide, $23.99</a>
+  </div>
+</header>
 
 <main>
-<section class="section"><div class="container grid-2"><div><span class="badge"><span class="dot"></span> For People Who Hate Math • 49 Pages</span><h1 style="margin-top:16px">From Messy Money to Automatic Money in 30 Days.</h1><p class="lead">Put your bills, daily spending, and savings in separate accounts. Follow a 10-minute payday routine, pay off debt in order, and use 15 copyable worksheets without messy spreadsheets.</p><div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap"><a href="#store" class="btn btn-primary">Get the Guide — $23.99 ↗</a><a href="#free-guide" class="btn btn-ghost">Free Starter Ebook ↗</a></div><p class="small" style="margin-top:18px">✓ 15 Worksheets &nbsp; ✓ One-Time Payment &nbsp; ✓ No Subscription</p></div><div class="card"><div style="background:#fff;color:#0A0A0A;border-radius:14px;padding:22px"><div style="font-size:11px;font-weight:700">FOR PEOPLE WHO HATE MATH • 49 PAGES</div><h3 style="color:#0A0A0A;margin:8px 0">From Messy Money to Automatic Money in 30 Days</h3></div><div style="display:flex;gap:10px;margin-top:16px"><div style="flex:1;border:1px solid #2A2A2A;border-radius:10px;padding:10px">49-Page PDF<br><b style="color:var(--lime)">$23.99</b></div><div style="flex:1;border:1px solid #2A2A2A;border-radius:10px;padding:10px">Starter Sample<br><b style="color:var(--lime)">8 Pages Free</b></div></div></div></div></section>
+<section class="section">
+  <div class="container grid-2">
+    <div>
+      <span class="badge"><span class="dot"></span> For people who hate math · 49 pages</span>
+      <h1 style="margin-top:18px">From messy money to <em>automatic money</em> in 30 days.</h1>
+      <p class="lead">Your bills, your everyday spending and your savings each get their own account. Then payday takes about 10 minutes: money comes in, you move it where it belongs, and the rest of the month mostly runs itself.</p>
+      <div style="display:flex;gap:12px;margin-top:26px;flex-wrap:wrap">
+        <a href="#store" class="btn btn-primary">Get the guide, $23.99</a>
+        <a href="#free-guide" class="btn btn-ghost">Start with the free ebook</a>
+      </div>
+      <p class="small" style="margin-top:18px">15 worksheets · One payment · No subscription</p>
+    </div>
+    <div class="card">
+      <div class="book-panel">
+        <div class="tag">FOR PEOPLE WHO HATE MATH · 49 PAGES</div>
+        <h3>From Messy Money to Automatic Money in 30 Days</h3>
+        <p>Three accounts, a payday routine, a debt plan, and a month to put it all in place.</p>
+      </div>
+      <div class="price-row">
+        <div class="price-box">The full guide, 49-page PDF<b>$23.99</b></div>
+        <div class="price-box">The starter ebook, 8 pages<b>Free</b></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-<section class="section" id="features"><div class="container"><h2>Four numbers, three accounts, one week at a time</h2><p class="lead">IN, MUST, OWE, and WANT — then install one part a week. No stock picking, no crypto, no tax advice.</p><div class="grid-3" style="margin-top:24px"><div class="card"><h3>🏦 BILLS, SPENDING & FUTURE</h3><p class="small">60/30/10, 50/30/20, or 65/20/15 + 6-step payday routine in ~10 minutes.</p></div><div class="card"><h3>🛡️ Debt, Cushion & Extra Cash</h3><p class="small">Snowball or Avalanche, $500 → $1,000 → 1–6 months MUST + sinking funds.</p></div><div class="card"><h3>📋 30-Day Plan & 15 Worksheets</h3><p class="small">Weeks 1–4 pp. 26–30. 15 worksheets pp. 31–45.</p></div></div></div></section>
+<section class="section band" id="features">
+  <div class="container">
+    <p class="eyebrow">Inside</p>
+    <h2>Four numbers. Three accounts. One week at a time.</h2>
+    <p class="lead">First you work out four numbers: what comes in, what must go out, what you owe, and what you want. Then you set the accounts up, one part a week. There's nothing in here about stocks or crypto, and it isn't tax advice.</p>
+    <div class="grid-3" style="margin-top:32px">
+      <div class="card">
+        <h3>Bills, spending, future</h3>
+        <p class="small" style="margin-top:8px">Pick a split that fits your life, 60/30/10, 50/30/20 or 65/20/15. Then run the same 6 steps every payday. It takes about 10 minutes.</p>
+      </div>
+      <div class="card">
+        <h3>Debt and the cushion</h3>
+        <p class="small" style="margin-top:8px">List every debt, then pay them off smallest first or highest interest first. Meanwhile you build a cushion: $500, then $1,000, then a few months of essentials. Plus sinking funds for the bills that only show up once a year.</p>
+      </div>
+      <div class="card">
+        <h3>A 30-day plan, with worksheets</h3>
+        <p class="small" style="margin-top:8px">Week by week, so you never have to do everything at once. The plan is pages 26 to 30. The 15 worksheets you copy or print are pages 31 to 45.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-<section class="section" id="store"><div class="container grid-2" style="align-items:start"><div><div class="card" id="galMain"><span class="badge" id="galPages">PAGES 6–10</span><h3 id="galTitle" style="margin:12px 0 8px">Part 1: 3-Account System & Payday Routine</h3><p id="galDesc" class="small">Use BILLS, SPENDING, FUTURE. Run the 6-step Payday Routine in around 10 minutes.</p></div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px"><div class="thumb active" data-badge="PAGES 6–10" data-title="Part 1: 3-Account System & Payday Routine" data-desc="Use BILLS for rent and bills, SPENDING for daily card buys, and FUTURE for cushion, sinking funds, and extra debt payments. Run the 6-step Payday Routine in around 10 minutes.">3 Accounts</div><div class="thumb" data-badge="PAGES 11–15" data-title="Part 2: Debt List, Snowball & Avalanche" data-desc="Write down every debt, keep minimums covered in BILLS, pick Snowball or Avalanche, and roll extra payments to the next debt.">Debt Plan</div><div class="thumb" data-badge="PAGES 16–20" data-title="Part 3: Cushion Layers & Sinking Funds" data-desc="Aim for $500 first, then extra high-interest debt, $1,000, and 1 to 6 months of MUST expenses. Set up sinking funds.">Cushion</div><div class="thumb" data-badge="PAGES 21–45" data-title="Parts 4–5 & 15 Worksheets" data-desc="Side hustles pp. 21–25, 30-day plan pp. 26–30, and 15 worksheets pp. 31–45.">30-Day & Sheets</div></div></div><div><span class="badge">49-PAGE PDF EBOOK</span><h2 style="margin-top:10px">From Messy Money to Automatic Money in 30 Days</h2><div style="font-size:38px;font-weight:800;margin-top:14px">$23.99</div><p class="small">One-time payment, instant PDF download, no subscription.</p><ul class="list"><li><b style="color:#fff">49 pages</b> — IN, MUST, OWE, WANT</li><li><b style="color:#fff">3-Account + Payday Routine</b> + Snowball / Avalanche</li><li><b style="color:#fff">Cushion, sinking funds & extra cash</b></li><li><b style="color:#fff">30-Day Plan & 15 worksheets</b> — no stock picking, crypto, or tax advice</li></ul><div class="card" style="margin-top:20px"><a href="https://www.creem.io/payment/prod_5HM4N8NYmxwysgJM8x0hCk" class="btn btn-primary" style="width:100%">Get Instant Ebook Access - $23.99 →</a><p class="small" style="text-align:center;margin-top:12px">🔒 Creem checkout • One-time payment • Instant PDF download</p></div><div style="margin-top:24px"><div class="tab-btns" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"><button class="tab-btn active" data-tab="t1">Inside</button><button class="tab-btn" data-tab="t2">Format</button><button class="tab-btn" data-tab="t3">14-Day Guarantee</button></div><div class="tab-panel active" id="t1">Intro, Parts 1–5, 30-day plan, 15 worksheets, Closing + 90-day pages.</div><div class="tab-panel" id="t2">49-page PDF right after checkout. Print/copy worksheets. Use your own currency and pay dates.</div><div class="tab-panel" id="t3">Backed by our 14-day guarantee. One-time payment, no subscription.</div></div></div></div></section>
+<section class="section" id="store">
+  <div class="container grid-2" style="align-items:start">
+    <div>
+      <div class="card" id="galMain">
+        <span class="badge" id="galPages">PAGES 6–10</span>
+        <h3 id="galTitle" style="margin:14px 0 8px">Part 1: The 3 accounts and the payday routine</h3>
+        <p id="galDesc" class="small">BILLS for rent and bills, SPENDING for daily card buys, FUTURE for your cushion, sinking funds and extra debt payments. Six steps on payday, about 10 minutes.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px">
+        <div class="thumb active" data-badge="PAGES 6–10" data-title="Part 1: The 3 accounts and the payday routine" data-desc="BILLS for rent and bills, SPENDING for daily card buys, FUTURE for your cushion, sinking funds and extra debt payments. Six steps on payday, about 10 minutes.">3 accounts</div>
+        <div class="thumb" data-badge="PAGES 11–15" data-title="Part 2: Your debt list, Snowball and Avalanche" data-desc="Write down every debt in one place. Keep the minimums covered from BILLS, pick Snowball or Avalanche, and roll each freed-up payment into the next debt.">Debt plan</div>
+        <div class="thumb" data-badge="PAGES 16–20" data-title="Part 3: Cushion layers and sinking funds" data-desc="$500 first. Then extra payments on expensive debt, then $1,000, then 1 to 6 months of essentials. Sinking funds cover the yearly bills so they stop being surprises.">Cushion</div>
+        <div class="thumb" data-badge="PAGES 21–45" data-title="Parts 4 and 5, plus the 15 worksheets" data-desc="Ways to bring in extra money, pages 21 to 25. The 30-day plan, pages 26 to 30. And 15 worksheets to copy or print, pages 31 to 45.">30-day plan</div>
+      </div>
+    </div>
+    <div>
+      <span class="badge">49-page PDF ebook</span>
+      <h2 style="margin-top:14px">From Messy Money to Automatic Money in 30 Days</h2>
+      <div class="price">$23.99</div>
+      <p class="small" style="margin-top:8px">One payment. The PDF is yours straight after checkout. No subscription hiding anywhere.</p>
+      <ul class="list">
+        <li><b>49 pages</b>, built around four numbers: in, must, owe, want</li>
+        <li><b>The 3 accounts and the payday routine</b>, plus Snowball and Avalanche for debt</li>
+        <li><b>The cushion, sinking funds and extra cash</b>, in that order</li>
+        <li><b>The 30-day plan and 15 worksheets.</b> No stock picking, no crypto, no tax advice</li>
+      </ul>
+      <div class="card" style="margin-top:22px">
+        <a href="https://www.creem.io/payment/prod_5HM4N8NYmxwysgJM8x0hCk" class="btn btn-primary" style="width:100%">Get the guide, $23.99</a>
+        <p class="small" style="text-align:center;margin-top:12px">Checkout through Creem · One payment · PDF straight after</p>
+      </div>
+      <div style="margin-top:26px">
+        <div class="tab-btns">
+          <button class="tab-btn active" data-tab="t1">Inside</button>
+          <button class="tab-btn" data-tab="t2">Format</button>
+          <button class="tab-btn" data-tab="t3">14-day guarantee</button>
+        </div>
+        <div class="tab-panel active" id="t1">An intro, parts 1 to 5, the 30-day plan, 15 worksheets, and a closing section that looks at the 90 days after that.</div>
+        <div class="tab-panel" id="t2">A 49-page PDF, ready to download right after checkout. Print the worksheets or copy them into a notebook. Use your own currency and your own pay dates, the system doesn't care.</div>
+        <div class="tab-panel" id="t3">Read it for 14 days. If it doesn't help, email us within those 14 days with your order ID and you get your money back. One payment either way, no subscription.</div>
+      </div>
+    </div>
+  </div>
+</section>
 
-<!-- NO CALCULATOR HERE — calculator lives in calculator.html only -->
+<section class="section band" id="free-guide">
+  <div class="container">
+    <div class="card">
+      <div class="grid-2">
+        <div>
+          <span class="badge">Free ebook</span>
+          <h2 style="margin-top:14px">Not sure yet? Start with the free one.</h2>
+          <p class="lead" style="font-size:16px">The Budgeting Blueprint is 8 pages and covers the basics: the three accounts, the simple split, and finding the subscriptions you forgot you had. Read that first. The full guide will still be here.</p>
+          <div class="signup" style="margin-top:22px">
+            <form action="https://app.kit.com/forms/10173215/subscriptions" class="seva-form formkit-form" method="post" data-sv-form="10173215" data-uid="cf28fcda74" data-format="inline" data-version="5" data-options="{&quot;settings&quot;:{&quot;after_subscribe&quot;:{&quot;action&quot;:&quot;message&quot;,&quot;success_message&quot;:&quot;Almost done! Check your inbox and confirm your email to get The Budgeting Blueprint.&quot;,&quot;redirect_url&quot;:&quot;&quot;}}}">
+              <ul class="formkit-alert formkit-alert-error" data-element="errors" data-group="alert"></ul>
+              <label for="email-free">Where do I send it?</label>
+              <div data-element="fields" data-stacked="true" class="seva-fields formkit-fields free-form">
+                <div class="formkit-field"><input id="email-free" class="formkit-input input" name="email_address" aria-label="Email address" placeholder="Your email address" required type="email" autocomplete="email" inputmode="email"></div>
+                <button data-element="submit" class="formkit-submit btn btn-primary" type="submit"><span>Email me the free ebook</span></button>
+              </div>
+            </form>
+            <p class="note">It's free. You'll get one email to confirm, then the ebook. Unsubscribe whenever you like.</p>
+          </div>
+        </div>
+        <div class="book-panel">
+          <div class="tag">FREE EBOOK · 8 PAGES</div>
+          <h3>The Budgeting Blueprint</h3>
+          <p>The short version, for people who hate math. The full guide adds the debt plan, the 30 days, and the worksheets.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-<section class="section" id="free-guide"><div class="container"><div class="card"><div class="grid-2"><div><span class="badge">FREE SAMPLE</span><h2 style="margin-top:12px">Start with The Budgeting Blueprint</h2><p class="lead" style="font-size:16px">Get the free 8-page starter by email first, or jump straight to the 49-page $23.99 guide.</p><form action="https://app.kit.com/forms/10173215/subscriptions" method="post" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px"><input class="input" name="email_address" placeholder="name@gmail.com" required type="email" style="flex:1;min-width:220px"><button class="btn btn-primary" type="submit">Send Free Starter Ebook</button></form></div><div style="background:#fff;color:#0A0A0A;border-radius:14px;padding:22px"><div style="font-size:11px;font-weight:700">FREE STARTER • 8 PAGES</div><h3 style="color:#0A0A0A;margin:8px 0">The Budgeting Blueprint</h3><p style="color:#666;font-size:14px">8-page starter before the 49-page $23.99 guide with 15 worksheets.</p></div></div></div></div></section>
-
-<section class="section" id="faq"><div class="container" style="max-width:780px"><h2 style="text-align:center">Frequently Asked Questions</h2><div style="margin-top:24px"><div class="faq-item"><button class="faq-q">How do I get the ebook after paying $23.99? <span>+</span></button><div class="faq-a"><p>Instant download of the 49-page PDF right after checkout — one-time payment, no subscription.</p></div></div><div class="faq-item"><button class="faq-q">What is inside — and what is left out? <span>+</span></button><div class="faq-a"><p>BILLS / SPENDING / FUTURE, payday routine, Snowball / Avalanche, cushion + sinking funds, extra-cash ideas, 30-day plan, 15 worksheets. No stock picking, crypto, or tax advice.</p></div></div><div class="faq-item"><button class="faq-q">Is there a subscription? <span>+</span></button><div class="faq-a"><p>No. One-time $23.99.</p></div></div><div class="faq-item"><button class="faq-q">How does the 14-day guarantee work? <span>+</span></button><div class="faq-a"><p>Every copy includes a 14-day guarantee alongside the free 8-page starter.</p></div></div></div></div></section>
+<section class="section" id="faq">
+  <div class="container" style="max-width:780px">
+    <p class="eyebrow" style="text-align:center">Questions</p>
+    <h2 style="text-align:center">The obvious ones</h2>
+    <div style="margin-top:28px">
+      <div class="faq-item">
+        <button class="faq-q">How do I get the ebook after paying? <span>+</span></button>
+        <div class="faq-a"><p>You download the 49-page PDF straight after checkout. One payment of $23.99, and that's the end of it. Nothing renews.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What's in it, and what's left out? <span>+</span></button>
+        <div class="faq-a"><p>In: the three accounts, the payday routine, Snowball and Avalanche, the cushion, sinking funds, ways to bring in extra money, the 30-day plan and 15 worksheets. Out: stock picking, crypto and tax advice. If that's what you're looking for, this isn't your book.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Is there a subscription? <span>+</span></button>
+        <div class="faq-a"><p>No. $23.99 once.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How does the 14-day guarantee work? <span>+</span></button>
+        <div class="faq-a"><p>Read the guide. If it doesn't help, email <a href="mailto:capitalstac@gmail.com" style="color:var(--teal);font-weight:600">capitalstac@gmail.com</a> within 14 days of buying, include your order ID, and you get a full refund through Creem.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do I need the free ebook first? <span>+</span></button>
+        <div class="faq-a"><p>No. The free Blueprint is just the short version. If you already know you want the debt plan and the worksheets, go straight to the full guide.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
-<footer><div class="container foot"><div><a href="#" class="logo"><span class="logo-mark">CS</span> CapitalStack</a><p class="small" style="margin-top:10px">Plain-language guides and 15 worksheets for a simple money routine.</p></div><div><h4 style="color:#fff">Guides</h4><ul><li><a href="#store">49-Page Ebook ($23.99)</a></li><li><a href="#free-guide">Free Starter Ebook</a></li><li><a href="calculator.html">Calculator</a></li></ul></div><div><h4 style="color:#fff">Explore</h4><ul><li><a href="#features">Inside</a></li><li><a href="#faq">FAQ</a></li></ul></div><div><h4 style="color:#fff">Legal</h4><ul><li><button class="foot-link-btn" data-legal="privacy">Privacy Policy</button></li><li><button class="foot-link-btn" data-legal="terms">Terms of Service</button></li><li><button class="foot-link-btn" data-legal="guarantee">14-Day Guarantee</button></li></ul></div></div><div class="container" style="margin-top:28px;padding-top:16px;border-top:1px solid #2A2A2A;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px;color:#B8B8B8"><span>© 2026 CapitalStack. All rights reserved.</span><span>Educational content only, not individualized financial advice.</span></div></footer>
-<div class="sticky"><a href="https://www.creem.io/payment/prod_5HM4N8NYmxwysgJM8x0hCk">Get the Guide — $23.99 →</a></div>
-<div class="modal-backdrop" id="legalModal"><div class="modal-box"><div class="modal-head"><h3 id="legalModalTitle">Legal</h3><button id="legalModalClose" style="width:34px;height:34px;border-radius:10px;border:1px solid #2A2A2A;background:#1A1A1A;color:#fff;cursor:pointer">×</button></div><div class="modal-body" id="legalModalBody"></div><div style="padding:16px 24px;border-top:1px solid #2A2A2A;display:flex;justify-content:flex-end"><button class="btn btn-primary" id="legalModalOk">Got it</button></div></div></div>
+
+<footer>
+  <div class="container foot">
+    <div>
+      <a href="#" class="logo">Capital<span>Stack</span></a>
+      <p class="small" style="margin-top:12px;max-width:26em">Plain-language money guides. No jargon, no spreadsheets, no pretending a budget is fun.</p>
+    </div>
+    <div>
+      <h4>Guides</h4>
+      <ul>
+        <li><a href="#store">The full guide, $23.99</a></li>
+        <li><a href="#free-guide">Free ebook</a></li>
+        <li><a href="calculator.html">Calculator</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#features">Inside</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <ul>
+        <li><button class="foot-link-btn" data-legal="privacy">Privacy Policy</button></li>
+        <li><button class="foot-link-btn" data-legal="terms">Terms of Service</button></li>
+        <li><button class="foot-link-btn" data-legal="guarantee">14-Day Guarantee</button></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container foot-bottom">
+    <span>© 2026 CapitalStack. All rights reserved.</span>
+    <span>This is education, not personal financial advice.</span>
+  </div>
+</footer>
+
+<div class="sticky"><a href="https://www.creem.io/payment/prod_5HM4N8NYmxwysgJM8x0hCk">Get the guide, $23.99</a></div>
+
+<div class="modal-backdrop" id="legalModal">
+  <div class="modal-box">
+    <div class="modal-head"><h3 id="legalModalTitle">Legal</h3><button id="legalModalClose" aria-label="Close">×</button></div>
+    <div class="modal-body" id="legalModalBody"></div>
+    <div class="modal-foot"><button class="btn btn-primary" id="legalModalOk" style="min-height:48px">Got it</button></div>
+  </div>
+</div>
+
 <script>
 const menuBtn=document.getElementById('menuBtn'),mobileMenu=document.getElementById('mobileMenu');
-menuBtn.addEventListener('click',()=>{const o=mobileMenu.classList.toggle('open');document.body.style.overflow=o?'hidden':''});
-document.querySelectorAll('.mobile a').forEach(a=>a.addEventListener('click',()=>{mobileMenu.classList.remove('open');document.body.style.overflow='';}));
+menuBtn.addEventListener('click',()=>{const o=mobileMenu.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''});
+document.querySelectorAll('.mobile a').forEach(a=>a.addEventListener('click',()=>{mobileMenu.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');document.body.style.overflow='';}));
 document.querySelectorAll('.thumb').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('.thumb').forEach(x=>x.classList.remove('active'));t.classList.add('active');document.getElementById('galPages').textContent=t.dataset.badge;document.getElementById('galTitle').textContent=t.dataset.title;document.getElementById('galDesc').textContent=t.dataset.desc;}));
 document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active');}));
 document.querySelectorAll('.faq-q').forEach(q=>q.addEventListener('click',()=>q.parentElement.classList.toggle('open')));
-const LEGAL={privacy:{title:'Privacy Policy',body:`<p><b>Last updated:</b> 2026</p><p>We collect only what is needed — email + order details via payment/email tools. Unsubscribe anytime.</p>`},terms:{title:'Terms of Service',body:`<p><b>Last updated:</b> 2026</p><p>Educational content only. Personal license to download/read/print 15 worksheets. No reselling/sharing publicly. One-time payment, no subscription.</p>`},guarantee:{title:'14-Day Guarantee',body:`<p>Read for 14 days. If not helpful, email <a href="mailto:capitalstac@gmail.com" style="color:var(--lime)">capitalstac@gmail.com</a> within 14 days with order ID for full refund via Creem. Instant delivery = EU withdrawal right lost once downloaded.</p>`}};
+const LEGAL={
+  privacy:{title:'Privacy Policy',body:`<p><b>Last updated:</b> 2026</p><p>We collect only what is needed: your email address and order details, handled through our payment and email tools. You can unsubscribe from emails at any time, and every email has a working unsubscribe link.</p>`},
+  terms:{title:'Terms of Service',body:`<p><b>Last updated:</b> 2026</p><p>This is educational content, not personal financial advice. Buying the guide gives you a personal license to download it, read it, and print or copy the 15 worksheets for your own use. Please don't resell it or share it publicly. One payment, no subscription.</p>`},
+  guarantee:{title:'14-Day Guarantee',body:`<p>Read the guide for 14 days. If it doesn't help, email <a href="mailto:capitalstac@gmail.com">capitalstac@gmail.com</a> within 14 days of buying, include your order ID, and you get a full refund through Creem.</p><p>One legal note: because the PDF is delivered instantly, the EU right of withdrawal ends once you download it. The 14-day guarantee above still applies.</p>`}
+};
 const modal=document.getElementById('legalModal');
 function openLegal(k){const e=LEGAL[k];if(!e)return;document.getElementById('legalModalTitle').textContent=e.title;document.getElementById('legalModalBody').innerHTML=e.body;modal.classList.add('open');}
 function closeLegal(){modal.classList.remove('open');}
 document.querySelectorAll('[data-legal]').forEach(b=>b.addEventListener('click',()=>openLegal(b.dataset.legal)));
-document.getElementById('legalModalClose').addEventListener('click',closeLegal);document.getElementById('legalModalOk').addEventListener('click',closeLegal);modal.addEventListener('click',e=>{if(e.target===modal)closeLegal();});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLegal();});
+document.getElementById('legalModalClose').addEventListener('click',closeLegal);
+document.getElementById('legalModalOk').addEventListener('click',closeLegal);
+modal.addEventListener('click',e=>{if(e.target===modal)closeLegal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLegal();});
 </script>
 <script src="https://f.convertkit.com/ckjs/ck.5.js"></script>
 </body>
